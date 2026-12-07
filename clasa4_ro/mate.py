@@ -1,6 +1,7 @@
 """Clasa a IV-a RO - Partea I Matematica (40 pagini, p. 4-43), OMEN 5003/2014."""
 from visuals_svg import (base10_overview_svg, base10_two_digit_svg, abacus_svg, even_odd_pairs_svg, fraction_pie_svg, friendly_2d_svg, solid_3d_svg, ruler_cm_svg, perimeter_unrolled_svg, area_grid_svg, balance_scale_svg, seasons_wheel_svg, banknotes_svg, number_line_hops_svg, sentence_train_svg, word_family_tree_svg, CYAN, ROSE, LAV, HONEY, MINT)
 from visuals_svg import (order_of_ops_stairs_svg, figurative_sum_diff_svg, reverse_method_svg, fraction_pie_svg, fraction_compare_bars_svg, fraction_whole_minus_svg, quadrilaterals_svg, perimeter_vs_area_svg, unit_stairs_svg, bar_chart_svg, CYAN, ROSE, LAV, HONEY, MINT)
+from visuals_svg import (roman_numerals_svg, figurative_ratio_svg, comparison_method_svg, unit_reduction_svg, arithmetic_mean_svg)
 
 PAGES = [
     # p. 4
@@ -44,10 +45,14 @@ PAGES = [
         "rule": "<strong>I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1.000</strong>. Mai mic la dreapta → <strong>+</strong>; mai mic la stânga → <strong>-</strong>.",
         "tip": "Scăderile permise sunt exact 6: <strong>IV (4), IX (9), XL (40), XC (90), CD (400), CM (900)</strong>!",
         "work_kicker": "Cum citești și scrii ani cu cifre romane", "work_class": "Clasa a IV-a · Cifre romane",
-        "body_html": """
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Toate cele 7 simboluri romane + regula scăderii / adunării</div>
+          {roman_numerals_svg(full=True)}
+        </div>
         <div class="grid-2">
-          <div class="box-card"><div class="tag">Cele 7 simboluri</div><p class="desc" style="line-height:1.6;"><strong>I</strong>=1 · <strong>V</strong>=5 · <strong>X</strong>=10 · <strong>L</strong>=50<br><strong>C</strong>=100 · <strong>D</strong>=500 · <strong>M</strong>=1.000</p></div>
-          <div class="box-card"><div class="tag">Exemple de ani</div><div class="ex">1918 = M + CM + X + VIII = <strong>MCMXVIII</strong><br>2026 = MM + XX + VI = <strong>MMXXVI</strong></div></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Scăderi permise</div><p class="desc"><strong>IV</strong>(4) · <strong>IX</strong>(9) · <strong>XL</strong>(40) · <strong>XC</strong>(90) · <strong>CD</strong>(400) · <strong>CM</strong>(900)</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Anul nostru</div><p class="desc"><strong>2026 = MMXXVI</strong> (2000 + 20 + 6)</p></div>
         </div>
         """,
         "trap": {"no": "99 = IC · 400 = CCCC", "yes": "99 = XCIX (90 + 9) · 400 = CD (500 - 100)!", "note": "I se scade doar din V și X; X doar din L și C; C doar din D și M."},
@@ -262,11 +267,14 @@ PAGES = [
         "rule": "Desenezi <strong>1 segment</strong> pentru numărul mic și <strong>k segmente egale</strong> pentru numărul mare (de k ori mai mare). La <strong>sumă</strong>, împarți la <strong>k + 1</strong>; la <strong>diferență</strong>, împarți la <strong>k - 1</strong>!",
         "tip": "Exemplu cu diferență: <em>al doilea e de 4 ori mai mare și diferența lor e 27</em> → 4 - 1 = <strong>3 segmente = 27</strong> → 1 segment = <strong>9</strong>!",
         "work_kicker": "Diferența a două numere e 27; unul e de 4 ori mai mare", "work_class": "Clasa a IV-a · Metode",
-        "body_html": """
-        <div class="step-list">
-          <div class="step-item"><div class="step-dot">1</div><p>Desen: Nr. 1 = 1 segment; Nr. 2 = 4 segmente egale. Diferența = 4 - 1 = <strong>3 segmente</strong>.</p></div>
-          <div class="step-item"><div class="step-dot">2</div><p>Un segment (numărul mic): 27 : 3 = <strong>9</strong>.</p></div>
-          <div class="step-item"><div class="step-dot">3</div><p>Numărul mare: 9 × 4 = <strong>36</strong>. Probă: 36 - 9 = 27 și 36 : 9 = 4 ✓!</p></div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Diferența = 27, unul e de 4 ori mai mare decât celălalt</div>
+          {figurative_ratio_svg(mult=4, diff="27")}
+        </div>
+        <div class="grid-2">
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">La SUMĂ (k + 1 segmente)</div><p class="desc">Împarți suma la <strong>k + 1</strong> (nu uita segmentul primului număr!).</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">La DIFERENȚĂ (k - 1 segmente)</div><p class="desc">27 : (4 - 1) = <strong>9</strong> (Nr. 1) → Nr. 2 = 9 × 4 = <strong>36</strong> (36-9=27 ✓)</p></div>
         </div>
         """,
         "trap": {"no": "La diferență împarți 27 la 4 (sau la 5)", "yes": "La DIFERENȚĂ scazi segmentele: 4 - 1 = 3 segmente → 27 : 3 = 9!", "note": "Sumă → aduni segmentele; Diferență → scazi segmentele!"},
@@ -317,11 +325,13 @@ PAGES = [
         "rule": "Scrii cele două relații <strong>una sub alta</strong>. Dacă o mărime are <strong>același număr</strong> în ambele rânduri, scazi rândul mic din rândul mare și dispare o necunoscută!",
         "tip": "Dacă nicio mărime nu e la fel, <strong>înmulțești un rând întreg</strong> ca să egalezi una dintre mărimi!",
         "work_kicker": "Exemplu: 3 mere + 2 pere = 22 de lei · 3 mere + 5 pere = 37 de lei", "work_class": "Clasa a IV-a · Comparația",
-        "body_html": """
-        <div class="step-list">
-          <div class="step-item"><div class="step-dot">1</div><p>Scădem rândul 1 din rândul 2 (3 mere - 3 mere = 0!): <strong>3 pere = 37 - 22 = 15 lei</strong>.</p></div>
-          <div class="step-item"><div class="step-dot">2</div><p><strong>1 pară</strong> = 15 : 3 = <strong>5 lei</strong>.</p></div>
-          <div class="step-item"><div class="step-dot">3</div><p>Înlocuim în rândul 1: 3 mere + 2 × 5 = 22 → 3 mere = 22 - 10 = 12 → <strong>1 măr = 4 lei</strong>!</p></div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Elimini mărimea identică și rămâi cu o singură necunoscută!</div>
+          {comparison_method_svg()}
+        </div>
+        <div class="box-card" style="padding:1.3mm 2mm; text-align:center;">
+          <p class="desc">Apoi înlocuiești 1 pară = 5 lei în rândul 1: 3 mere + 10 lei = 22 lei → 3 mere = 12 lei → <strong>1 măr = 4 lei ✓</strong></p>
         </div>
         """,
         "trap": {"no": "Înmulțești doar un produs dintr-un rând, uitând prețul total", "yes": "Când dublezi un rând, dublezi TOATE numerele din acel rând (și totalul)!", "note": "Metoda comparației apare foarte des la olimpiade și EN IV."},
@@ -333,10 +343,14 @@ PAGES = [
         "rule": "La reducerea la unitate afli întâi pentru <strong>1 obiect / 1 oră / 1 muncitor</strong>. La mișcare: <strong>Distanța = Viteza × Timpul</strong>!",
         "tip": "Exemplu: dacă o mașină merge cu <strong>60 km pe oră</strong> timp de <strong>3 ore</strong>, parcurge 60 × 3 = <strong>180 km</strong>!",
         "work_kicker": "Două tipuri clasice de probleme", "work_class": "Clasa a IV-a · Probleme",
-        "body_html": """
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Reducerea la 1 unitate (stânga) + Triunghiul mișcării D = V × T (dreapta)</div>
+          {unit_reduction_svg(with_motion=True)}
+        </div>
         <div class="grid-2">
-          <div class="box-card"><div class="tag">Reducerea la unitate</div><p class="desc">6 lăzi au 72 kg. Cât au 9 lăzi?</p><div class="ex">1 ladă = 72 : 6 = 12 kg<br>9 lăzi = 12 × 9 = <strong>108 kg</strong></div></div>
-          <div class="box-card"><div class="tag">Mișcare (D = V × T)</div><p class="desc">Un tren parcurge 240 km în 4 ore. Câți km face în 1 oră?</p><div class="ex">V = 240 : 4 = <strong>60 km/h</strong></div></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Formule din triunghi</div><p class="desc"><strong>D = V × T</strong> &nbsp;·&nbsp; <strong>V = D : T</strong> &nbsp;·&nbsp; <strong>T = D : V</strong></p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Exemplu rapid</div><p class="desc">240 km în 4 ore → V = 240 : 4 = <strong>60 km/h</strong></p></div>
         </div>
         """,
         "trap": {"no": "Aduni viteza cu timpul (60 + 3)", "yes": "Distanța = Viteza × Timpul (60 × 3 = 180 km)!", "note": "Verifică unitățile: dacă viteza e în km/h, timpul trebuie să fie în ore!"},
@@ -735,13 +749,14 @@ PAGES = [
         "rule": "<strong>Media</strong> mai multor numere înseamnă să le <strong>aduni pe toate</strong> și să împarți suma la <strong>câte numere sunt</strong>!",
         "tip": "Exemplu: ai citit 12, 18 și 15 pagini în 3 zile → <strong>(12 + 18 + 15) : 3 = 45 : 3 = 15 pagini/zi</strong> în medie!",
         "work_kicker": "Formula simplă a mediei", "work_class": "Clasa a IV-a · Pregătire V",
-        "body_html": """
-        <div class="box-card" style="text-align:center; background:var(--mate-pale); border-color:var(--mate-badge);">
-          <div class="big" style="color:var(--mate-dark); font-size:13.5pt;">Media = (Suma numerelor) : (Câte numere sunt)</div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Media = împarți suma în părți EGALE (nivelezi coloanele!)</div>
+          {arithmetic_mean_svg()}
         </div>
-        <div class="box-card">
-          <div class="tag">Exemplu: 4 elevi au vârstele 9, 10, 10 și 11 ani</div>
-          <div class="ex">(9 + 10 + 10 + 11) : 4 = 40 : 4 = <strong>10 ani</strong></div>
+        <div class="grid-2">
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Formula</div><p class="desc"><strong>Media = (Suma numerelor) : (Câte numere sunt)</strong></p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Verificare de bun-simț</div><p class="desc">Media e mereu <strong>între cel mai mic și cel mai mare număr</strong>!</p></div>
         </div>
         """,
         "trap": {"no": "Aduni numerele și împarți mereu la 2", "yes": "Împarți la CÂTE numere ai adunat (la 3 numere → :3; la 4 numere → :4)!", "note": "Media este mereu între cel mai mic și cel mai mare număr din listă."},

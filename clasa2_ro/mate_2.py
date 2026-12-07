@@ -1,6 +1,7 @@
 """Partea I - Matematica (p. 16-33): Tabla inmultirii, impartire, ordine operatii, probleme."""
 from visuals_svg import sharing_groups_svg
 from visuals_svg import order_of_ops_stairs_svg
+from visuals_svg import mult_table_visual_svg
 
 
 def _mult_page(n: int, page_num: int, rule: str, tip: str, trap_no: str, trap_yes: str, trap_note: str) -> dict:
@@ -22,6 +23,7 @@ def _mult_page(n: int, page_num: int, rule: str, tip: str, trap_no: str, trap_ye
         "work_kicker": f"Toată tabla lui {n} (de la 1 la 10)",
         "work_class": "Clasa a II-a · Înmulțire",
         "body_html": f"""
+        <div class="box-card" style="padding:1.2mm 1.8mm; margin-bottom:1.2mm;">{mult_table_visual_svg(n)}</div>
         <div class="mult-layout">
           <div class="mult-col">{left_rows}</div>
           <div class="mult-col">{right_rows}</div>

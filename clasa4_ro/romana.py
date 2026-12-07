@@ -1,4 +1,5 @@
 from visuals_svg import communication_diagram_svg, verb_timeline_svg, sentence_map_svg
+from visuals_svg import (story_mountain_svg, poem_anatomy_svg, functional_card_svg)
 """Clasa a IV-a RO - Partea II Limba si literatura romana (26 pagini, p. 44-69), OMEN 5003/2014."""
 
 PAGES = [
@@ -310,10 +311,14 @@ PAGES = [
         "rule": "<strong>Rezumatul</strong> este povestirea pe scurt a unui text, respectând <strong>4 reguli stricte</strong>: 1) doar ideile principale; 2) persoana a III-a; 3) <strong>fără dialog</strong>; 4) <strong>fără opinii personale</strong> și fără citate!",
         "tip": "Rezumatul se face foarte ușor legând propozițiile din <strong>planul simplu de idei</strong> cu cuvinte de legătură (<em>mai întâi, apoi, deodată, în cele din urmă</em>).",
         "work_kicker": "Cum treci de la text la rezumat", "work_class": "Clasa a IV-a · Rezumatul",
-        "body_html": """
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Firul acțiunii → planul de idei → rezumatul</div>
+          {story_mountain_svg()}
+        </div>
         <div class="grid-2">
-          <div class="box-card" style="border-top:2pt solid var(--ok);"><div class="tag" style="color:var(--ok);">Așa DA în rezumat</div><p class="desc">• Persoana a III-a (el, ea, ei)<br>• Timp trecut sau prezent (același mereu)<br>• Doar faptele importante, în ordine</p></div>
-          <div class="box-card" style="border-top:2pt solid var(--err);"><div class="tag" style="color:var(--err);">Așa NU în rezumat</div><p class="desc">• Fără linii de dialog („- Vino!”)<br>• Fără „Mie mi-a plăcut...”<br>• Fără descrieri lungi sau citate copiate</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Planul de idei</div><p class="desc">1 propoziție scurtă pentru fiecare fragment important.</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Rezumatul</div><p class="desc">Doar faptele esențiale, <strong>la persoana a III-a, fără dialog copiat</strong>.</p></div>
         </div>
         """,
         "trap": {"no": "Scrii „Autorul spune că...” sau „Eu cred că...” în rezumat", "yes": "Povestești direct faptele personajelor, scurt și obiectiv!", "note": "Un rezumat bun are cam o treime din lungimea textului original."},
@@ -325,10 +330,14 @@ PAGES = [
         "rule": "Poezia folosește <strong>expresii artistice</strong>: <strong>comparația</strong> alătură două lucruri cu ajutorul cuvintelor <em>ca, precum, asemenea</em> (<em>alb ca zăpada</em>); <strong>personificarea</strong> dă însușiri omenești lucrurilor din natură (<em>vântul șoptește, soarele zâmbește</em>).",
         "tip": "Mai recunoști și <strong>imagini vizuale</strong> (ce vezi), <strong>auditive</strong> (ce auzi) și <strong>de mișcare</strong>!",
         "work_kicker": "Figuri de stil pe înțelesul clasei a IV-a", "work_class": "Clasa a IV-a · Lectură",
-        "body_html": """
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Elementele poeziei (vers, strofă, rimă)</div>
+          {poem_anatomy_svg()}
+        </div>
         <div class="grid-2">
-          <div class="box-card"><div class="tag">Comparația (are „ca / precum”)</div><div class="ex">Fulgi moi <strong>ca</strong> puful.<br>Lacul strălucea <strong>precum</strong> o oglindă.</div></div>
-          <div class="box-card"><div class="tag">Personificarea (ca un om!)</div><div class="ex">Vântul <strong>cântă</strong> printre ramuri.<br>Pădurea <strong>adoarme</strong> sub zăpadă.</div></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Comparația (cu „ca / precum”)</div><p class="desc">Alătură 2 lucruri asemănătoare: <em>„albă <strong>ca</strong> zăpada”</em>.</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Personificarea</div><p class="desc">Dă însușiri omenești naturii: <em>„vântul <strong>șoptește</strong>”</em>.</p></div>
         </div>
         """,
         "trap": {"no": "Confunzi comparația cu personificarea", "yes": "Are „ca / precum”? → Comparație! Face un lucru/animal ceva omenesc (zâmbește, vorbește)? → Personificare!", "note": "Folosește 1-2 comparații și 1 personificare în compunerile tale - ridică imediat calitatea textului!"},
@@ -392,10 +401,14 @@ PAGES = [
         "rule": "Compunerea narativă povestește o întâmplare reală sau imaginară în <strong>3 părți cu alineate</strong> (Introducere, Cuprins, Încheiere), cu <strong>titlu expresiv</strong>, dialog scurt și expresii frumoase.",
         "tip": "Respectă <strong>limita de rânduri</strong> dacă e cerută (de ex., 10-15 rânduri) și nu lăsa finalul neterminat!",
         "work_kicker": "Listă de verificare pentru o compunere excelentă", "work_class": "Clasa a IV-a · Compunere",
-        "body_html": """
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Arhitectura compunerii de nota 10 (EN IV)</div>
+          {story_mountain_svg()}
+        </div>
         <div class="grid-2">
-          <div class="box-card"><div class="tag">Structura obligatorie</div><p class="desc">• <strong>Titlu</strong> potrivit (nu prea lung)<br>• <strong>Introducere:</strong> timp, loc, personaje<br>• <strong>Cuprins:</strong> acțiunea + 1 moment neașteptat + dialog<br>• <strong>Încheiere:</strong> rezolvare + emoție</p></div>
-          <div class="box-card"><div class="tag">Expresii care ridică nivelul</div><p class="desc">• <em>raze aurii · liniște adâncă</em><br>• <em>inima îi bătea cu putere</em><br>• <em>cu zâmbetul pe buze · fără să stea pe gânduri</em></p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Checklist structură</div><p class="desc">Titlu sugestiv · 3 părți cu alineate · minim 1 dialog scurt.</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Expresivitate</div><p class="desc">Folosește <strong>2-3 expresii frumoase</strong> (comparații, adjective vii).</p></div>
         </div>
         """,
         "trap": {"no": "Începi fiecare propoziție cu „Apoi... Apoi... După aceea...”", "yes": "Variază legăturile: „Deodată...”, „În clipa următoare...”, „Între timp...”, „În cele din urmă...”!", "note": "Lasă 2 minute la final ca să verifici ortogramele și semnele de punctuație."},
@@ -422,14 +435,14 @@ PAGES = [
         "rule": "<strong>Scrisoarea</strong> are loc + dată, adresare, cuprins, formulă de încheiere și semnătură. <strong>E-mailul</strong> este scrisoarea electronică și are câmpurile: <strong>Către</strong>, <strong>Subiect</strong> (scurt și clar), <strong>Mesaj</strong> și <strong>Semnătură</strong>.",
         "tip": "Scrie un e-mail politicos și îngrijit, cu <strong>diacritice</strong> și fără prescurtări de chat („cf”, „bv”)!",
         "work_kicker": "Model de e-mail corect", "work_class": "Clasa a IV-a · Scriere",
-        "body_html": """
-        <div class="paper-sheet" style="padding:3mm 4mm;">
-          <div><strong>Către:</strong> bunica@exemplu.ro &nbsp;·&nbsp; <strong>Subiect:</strong> Poze din tabăra de vară</div>
-          <div style="border-top:0.6pt solid var(--line); margin:1.5mm 0; padding-top:1.5mm;">
-            <strong>Dragă bunică,</strong><br>
-            Am ajuns cu bine la munte și am făcut o drumeție grozavă. Îți trimit câteva poze!<br>
-            <div class="r" style="color:var(--ink);"><strong>Cu drag, Vlad</strong></div>
-          </div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Structura standard de mesaj adresat (scrisoare / invitație / e-mail)</div>
+          {functional_card_svg("bilet")}
+        </div>
+        <div class="grid-2">
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">E-mailul</div><p class="desc"><strong>Către</strong> (adresa) · <strong>Subiect</strong> scurt · Salut · Mesaj · Semnătură.</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Scrisoarea</div><p class="desc">Localitatea + data sus în dreapta, formulă de adresare cu virgulă.</p></div>
         </div>
         """,
         "trap": {"no": "Lași câmpul „Subiect” gol sau scrii tot mesajul în Subiect", "yes": "Subiectul e un titlu scurt de 3-5 cuvinte; mesajul se scrie dedesubt!", "note": "La invitație verifică mereu: CE? CÂND? UNDE? CINE invită?"},
@@ -441,11 +454,14 @@ PAGES = [
         "rule": "În <strong>jurnal</strong> notezi, pe zile, experiențe personale (la persoana I). <strong>Afișul</strong> anunță un eveniment. <strong>Fluturașul informativ</strong> (pliant scurt) prezintă clar un club, un concurs sau o campanie (de ex., reciclare).",
         "tip": "Pe un afiș sau fluturaș, folosește <strong>titlu mare</strong>, <strong>idei scurte</strong> și <strong>date exacte</strong>!",
         "work_kicker": "Când alegi fiecare format", "work_class": "Clasa a IV-a · Scriere",
-        "body_html": """
-        <div class="grid-3">
-          <div class="box-card"><div class="tag">Jurnal</div><p class="desc">Dată + „Dragă jurnalule,” + întâmplare + emoții personale (pers. I).</p></div>
-          <div class="box-card"><div class="tag">Afiș</div><p class="desc">Titlu mare + Ce? Când? Unde? Cine organizează? (scurt și vizibil).</p></div>
-          <div class="box-card"><div class="tag">Fluturaș</div><p class="desc">Îndeamnă la o acțiune (de ex., „Protejează parcul!”) + 3 reguli clare.</p></div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Machetă vizuală de afiș / fluturaș informativ</div>
+          {functional_card_svg("afis")}
+        </div>
+        <div class="grid-2">
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Jurnalul</div><p class="desc">Dată + relatare sinceră la pers. I (fapte + gânduri proprii).</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Fluturașul</div><p class="desc">Afiș mic de mână: informații clare (Ce, Când, Unde, Contact).</p></div>
         </div>
         """,
         "trap": {"no": "Scrii un afiș fără oră sau fără locul evenimentului", "yes": "Fără CÂND și UNDE, nimeni nu știe când și unde să vină!", "note": "Verifică mereu cele 4 întrebări: CE, CÂND, UNDE, CINE."},

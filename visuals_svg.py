@@ -1018,3 +1018,358 @@ def book_anatomy_svg() -> str:
     parts.append('</svg>')
     return "".join(parts)
 
+
+# =============================================================================
+# VALUL 3 - 14 DIAGRAME REUTILIZABILE (Pregatitoare -> Clasa a IV-a)
+# =============================================================================
+
+def sound_position_train_svg(word_parts: tuple[str, str, str], highlight: int = 0) -> str:
+    """3-wagon pastel train showing where a sound hides: Inceput (0), Mijloc (1), Sfarsit (2)."""
+    labels = ["ÎNCEPUT", "MIJLOC", "SFÂRȘIT"]
+    parts = ['<svg viewBox="0 0 116 44" width="106" height="40" style="display:block; margin:1mm auto;">']
+    for i in range(3):
+        x = 4 + i * 37
+        is_hl = (i == highlight)
+        bg = ROSE_PALE if is_hl else "#F6F4FB"
+        col = ROSE if is_hl else "#C5BDD9"
+        parts.append(f'<rect x="{x}" y="8" width="32" height="22" rx="5" fill="{bg}" stroke="{col}" stroke-width="{1.8 if is_hl else 1.1}"/>')
+        if is_hl:
+            parts.append(f'<circle cx="{x+16}" cy="19" r="5" fill="{ROSE}"/>')
+        else:
+            parts.append(f'<circle cx="{x+16}" cy="19" r="3" fill="#D5CEE8"/>')
+        parts.append(f'<circle cx="{x+8}" cy="33" r="3" fill="{INK}"/><circle cx="{x+24}" cy="33" r="3" fill="{INK}"/>')
+        if i < 2:
+            parts.append(f'<line x1="{x+32}" y1="20" x2="{x+37}" y2="20" stroke="{INK}" stroke-width="1.5"/>')
+    parts.append(f'<text x="58" y="42.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" font-weight="800" fill="{ROSE}">{labels[highlight]}</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def punctuation_bubbles_svg() -> str:
+    """3 expressive speech bubbles for . (calm), ? (question), ! (exclamation)."""
+    parts = ['<svg viewBox="0 0 350 76" width="100%" style="display:block; max-height:24mm;">']
+    items = [
+        (8, 106, CYAN_PALE, CYAN_DARK, ".", "PUNCT", "Spune liniștit:", "„Afară ninge.”"),
+        (122, 106, ROSE_PALE, ROSE, "?", "ÎNTREBARE", "Cere răspuns:", "„Vii la joacă?”"),
+        (236, 106, HONEY_PALE, "#B56B14", "!", "MIRARE", "Emoție / strigăt:", "„Ce frumos e!”"),
+    ]
+    for x, w, bg, col, sym, lbl, sub, ex in items:
+        parts.append(f'<rect x="{x}" y="4" width="{w}" height="56" rx="10" fill="{bg}" stroke="{col}" stroke-width="1.5"/>')
+        parts.append(f'<polygon points="{x+20},60 {x+28},60 {x+16},70" fill="{bg}" stroke="{col}" stroke-width="1.3"/>')
+        parts.append(f'<text x="{x+18}" y="31" text-anchor="middle" font-family="Fraunces,serif" font-size="22" font-weight="800" fill="{col}">{sym}</text>')
+        parts.append(f'<text x="{x+64}" y="20" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" font-weight="800" fill="{col}">{lbl}</text>')
+        parts.append(f'<text x="{x+64}" y="33" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.8" fill="{MUTED}">{sub}</text>')
+        parts.append(f'<text x="{x+64}" y="48" text-anchor="middle" font-family="Fraunces,serif" font-size="8" font-weight="700" fill="{INK}">{ex}</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def pencil_grip_svg() -> str:
+    """Visual checklist card for tripod pencil grip & healthy desk posture."""
+    parts = ['<svg viewBox="0 0 350 74" width="100%" style="display:block; max-height:23mm;">']
+    # Left: Pencil + 3 finger dots
+    parts.append(f'<rect x="6" y="4" width="164" height="66" rx="8" fill="{CYAN_PALE}" stroke="{CYAN}" stroke-width="1.3"/>')
+    parts.append(f'<text x="88" y="17" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.6" font-weight="800" fill="{CYAN_DARK}">PRINDEREA ÎN 3 DEGETE</text>')
+    # Angled pencil
+    parts.append(f'<polygon points="32,54 42,48 92,24 98,32 48,56" fill="{HONEY}" stroke="{INK}" stroke-width="1.1"/>')
+    parts.append(f'<polygon points="32,54 42,48 48,56" fill="{ROSE_PALE}" stroke="{INK}" stroke-width="1"/>')
+    parts.append(f'<circle cx="32" cy="54" r="2" fill="{INK}"/>')
+    # 3 finger badges
+    parts.append(f'<circle cx="56" cy="40" r="6" fill="{ROSE}"/><text x="56" y="42.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="#FFF">1</text>')
+    parts.append(f'<circle cx="70" cy="34" r="6" fill="{CYAN_DARK}"/><text x="70" y="36.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="#FFF">2</text>')
+    parts.append(f'<circle cx="64" cy="53" r="6" fill="{LAV}"/><text x="64" y="55.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="#FFF">3</text>')
+    parts.append(f'<text x="132" y="36" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="700" fill="{INK}">1. Mare</text>')
+    parts.append(f'<text x="132" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="700" fill="{INK}">2. Arătător</text>')
+    parts.append(f'<text x="132" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="700" fill="{INK}">3. Sprijin jos</text>')
+    # Right: Posture icons
+    parts.append(f'<rect x="180" y="4" width="164" height="66" rx="8" fill="{LAV_PALE}" stroke="{LAV}" stroke-width="1.3"/>')
+    parts.append(f'<text x="262" y="17" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.6" font-weight="800" fill="{LAV}">POSTURA LA BIROU</text>')
+    checks = ["✓ Spatele drept, lipit de spătar", "✓ Picioarele sprijinite jos", "✓ Mâna liberă ține caietul", "✓ Lumină din stânga (pt. dreptaci)"]
+    for i, c in enumerate(checks):
+        parts.append(f'<text x="192" y="{31 + i*11}" font-family="Inter,sans-serif" font-size="7.2" font-weight="700" fill="{INK}">{c}</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def mult_table_visual_svg(n: int) -> str:
+    """Compact visual strip for Multiplication Table xN: skip-counting jumps + mini dot array (3 x N)."""
+    col = [CYAN, ROSE, LAV, HONEY, MINT][n % 5]
+    pale = {CYAN: CYAN_PALE, ROSE: ROSE_PALE, LAV: LAV_PALE, HONEY: HONEY_PALE, MINT: MINT_PALE}[col]
+    parts = ['<svg viewBox="0 0 350 48" width="100%" style="display:block; max-height:15mm;">']
+    # Left: Skip-counting jumps (0 -> n -> 2n -> 3n -> 4n -> 5n)
+    parts.append(f'<line x1="12" y1="32" x2="224" y2="32" stroke="{INK}" stroke-width="1.4"/>')
+    xs = [16 + i * 40 for i in range(6)]
+    for i, x in enumerate(xs):
+        parts.append(f'<circle cx="{x}" cy="32" r="3" fill="{col}"/>')
+        parts.append(f'<text x="{x}" y="44" text-anchor="middle" font-family="Fraunces,serif" font-size="8.2" font-weight="700" fill="{INK}">{i*n}</text>')
+        if i < 5:
+            nx = xs[i + 1]
+            parts.append(f'<path d="M {x} 30 Q {(x+nx)/2} 10 {nx} 30" fill="none" stroke="{col}" stroke-width="1.3"/>')
+            if i == 0 or i == 1:
+                parts.append(f'<text x="{(x+nx)/2}" y="14" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.8" font-weight="800" fill="{col}">+{n}</text>')
+    # Right: Mini dot array for 3 x n
+    parts.append(f'<rect x="238" y="4" width="106" height="40" rx="6" fill="{pale}" stroke="{col}" stroke-width="1.2"/>')
+    dots_cols = min(n, 10)
+    dx = min(9.0, 86.0 / max(dots_cols, 1))
+    start_x = 291 - (dots_cols - 1) * dx / 2
+    for r in range(3):
+        for c in range(dots_cols):
+            parts.append(f'<circle cx="{start_x + c*dx:.1f}" cy="{12 + r*8}" r="2.4" fill="{col}"/>')
+    parts.append(f'<text x="291" y="40" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="{INK}">3 rânduri × {n} = {3*n}</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def figurative_ratio_svg(mult: int = 4, diff: str = "27") -> str:
+    """Segment diagram for Difference & Ratio (1 seg vs 4 segs, diff = 3 segs = 27)."""
+    parts = ['<svg viewBox="0 0 350 68" width="100%" style="display:block; max-height:22mm;">']
+    sw = 46
+    # Row 1: 1 segment
+    parts.append(f'<text x="8" y="23" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="{INK}">Nr. 1:</text>')
+    parts.append(f'<rect x="50" y="10" width="{sw}" height="18" rx="4" fill="{CYAN_PALE}" stroke="{CYAN}" stroke-width="1.6"/>')
+    parts.append(f'<text x="{50+sw/2}" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" font-weight="800" fill="{CYAN_DARK}">1 seg.</text>')
+    # Row 2: mult segments
+    parts.append(f'<text x="8" y="49" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="{INK}">Nr. 2:</text>')
+    for i in range(mult):
+        x = 50 + i * (sw + 3)
+        bg = CYAN_PALE if i == 0 else ROSE_PALE
+        col = CYAN if i == 0 else ROSE
+        parts.append(f'<rect x="{x}" y="36" width="{sw}" height="18" rx="4" fill="{bg}" stroke="{col}" stroke-width="1.5"/>')
+        parts.append(f'<text x="{x+sw/2}" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.2" font-weight="800" fill="{col}">1 seg.</text>')
+    # Bracket over the extra (mult-1) segments
+    bx1 = 50 + (sw + 3)
+    bx2 = 50 + mult * (sw + 3) - 3
+    parts.append(f'<path d="M {bx1} 57 L {bx1} 61 L {bx2} 61 L {bx2} 57" fill="none" stroke="{ROSE}" stroke-width="1.4"/>')
+    parts.append(f'<text x="{(bx1+bx2)/2}" y="67.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" font-weight="800" fill="{ROSE}">Diferența = {mult-1} segmente = {diff}</text>')
+    # Right callout
+    parts.append(f'<text x="260" y="26" font-family="Inter,sans-serif" font-size="7.8" font-weight="700" fill="{MUTED}">1 segment =</text>')
+    parts.append(f'<text x="260" y="42" font-family="Fraunces,serif" font-size="11.5" font-weight="700" fill="{CYAN_DARK}">{diff} : {mult-1} = 9</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def comparison_method_svg() -> str:
+    """Visual equation for Metoda comparatiei: 3M + 2P = 22 vs 3M + 5P = 37 -> 3P = 15."""
+    parts = ['<svg viewBox="0 0 350 74" width="100%" style="display:block; max-height:24mm;">']
+    # Row 1
+    parts.append(f'<rect x="6" y="4" width="212" height="28" rx="6" fill="{CYAN_PALE}" stroke="{CYAN}" stroke-width="1.2"/>')
+    for i in range(3):
+        parts.append(f'<circle cx="{20+i*16}" cy="18" r="6" fill="{ROSE}"/><line x1="{15+i*16}" y1="13" x2="{25+i*16}" y2="23" stroke="#FFF" stroke-width="1.4"/>')
+    parts.append(f'<text x="68" y="21" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="{INK}">+</text>')
+    for i in range(2):
+        parts.append(f'<circle cx="{86+i*16}" cy="18" r="6" fill="{MINT}"/>')
+    parts.append(f'<text x="166" y="22" text-anchor="middle" font-family="Fraunces,serif" font-size="10" font-weight="700" fill="{INK}">= 22 lei</text>')
+    # Row 2
+    parts.append(f'<rect x="6" y="38" width="212" height="28" rx="6" fill="{LAV_PALE}" stroke="{LAV}" stroke-width="1.2"/>')
+    for i in range(3):
+        parts.append(f'<circle cx="{20+i*16}" cy="52" r="6" fill="{ROSE}"/><line x1="{15+i*16}" y1="47" x2="{25+i*16}" y2="57" stroke="#FFF" stroke-width="1.4"/>')
+    parts.append(f'<text x="68" y="55" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="{INK}">+</text>')
+    for i in range(5):
+        parts.append(f'<circle cx="{86+i*15}" cy="52" r="6" fill="{MINT}"/>')
+    parts.append(f'<text x="190" y="56" text-anchor="middle" font-family="Fraunces,serif" font-size="10" font-weight="700" fill="{INK}">= 37 lei</text>')
+    # Right result card
+    parts.append(f'<rect x="228" y="8" width="116" height="54" rx="8" fill="{MINT_PALE}" stroke="{MINT}" stroke-width="1.5"/>')
+    parts.append(f'<text x="286" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.2" font-weight="800" fill="{ROSE}">Merele egale se taie!</text>')
+    parts.append(f'<text x="286" y="37" text-anchor="middle" font-family="Fraunces,serif" font-size="10" font-weight="700" fill="{MINT}">3 pere = 15 lei</text>')
+    parts.append(f'<text x="286" y="52" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="800" fill="{INK}">1 pară = 5 lei ✓</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def unit_reduction_svg(with_motion: bool = False) -> str:
+    """Visual 2-step reduction to 1 unit (+ optional D = V x T triangle for Clasa IV)."""
+    parts = ['<svg viewBox="0 0 350 70" width="100%" style="display:block; max-height:23mm;">']
+    # 3 boxes for unit reduction
+    bw = 70 if with_motion else 86
+    xs = [6, 94, 182] if with_motion else [10, 132, 254]
+    data = [
+        ("4 caiete", "28 lei", CYAN_PALE, CYAN_DARK),
+        ("1 CAIET", "7 lei", ROSE_PALE, ROSE),
+        ("7 caiete", "49 lei", MINT_PALE, MINT),
+    ]
+    for x, (t1, t2, bg, col) in zip(xs, data):
+        parts.append(f'<rect x="{x}" y="16" width="{bw}" height="38" rx="7" fill="{bg}" stroke="{col}" stroke-width="1.5"/>')
+        parts.append(f'<text x="{x+bw/2}" y="31" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.8" font-weight="800" fill="{col}">{t1}</text>')
+        parts.append(f'<text x="{x+bw/2}" y="45" text-anchor="middle" font-family="Fraunces,serif" font-size="10" font-weight="700" fill="{INK}">{t2}</text>')
+    # Arrows
+    for i, lbl in enumerate([": 4", "× 7"]):
+        ax1 = xs[i] + bw + 2
+        ax2 = xs[i + 1] - 3
+        parts.append(f'<line x1="{ax1}" y1="35" x2="{ax2}" y2="35" stroke="{INK}" stroke-width="1.5"/>')
+        parts.append(f'<polygon points="{ax2-3},32 {ax2+1},35 {ax2-3},38" fill="{INK}"/>')
+        parts.append(f'<text x="{(ax1+ax2)/2}" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" font-weight="800" fill="{ROSE if i==0 else MINT}">{lbl}</text>')
+    if with_motion:
+        # D = V x T triangle on far right
+        parts.append(f'<polygon points="304,6 266,62 342,62" fill="{HONEY_PALE}" stroke="{HONEY}" stroke-width="1.6"/>')
+        parts.append(f'<line x1="283" y1="36" x2="325" y2="36" stroke="{HONEY}" stroke-width="1.2"/>')
+        parts.append(f'<line x1="304" y1="36" x2="304" y2="62" stroke="{HONEY}" stroke-width="1.2"/>')
+        parts.append(f'<text x="304" y="30" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="800" fill="#B56B14">D</text>')
+        parts.append(f'<text x="288" y="54" text-anchor="middle" font-family="Fraunces,serif" font-size="10" font-weight="800" fill="{INK}">V</text>')
+        parts.append(f'<text x="320" y="54" text-anchor="middle" font-family="Fraunces,serif" font-size="10" font-weight="800" fill="{INK}">T</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def roman_numerals_svg(full: bool = True) -> str:
+    """Visual strip of Roman numerals + Left-subtract vs Right-add rule."""
+    syms = [("I", "1"), ("V", "5"), ("X", "10"), ("L", "50"), ("C", "100")]
+    if full:
+        syms += [("D", "500"), ("M", "1000")]
+    parts = ['<svg viewBox="0 0 350 76" width="100%" style="display:block; max-height:24mm;">']
+    n = len(syms)
+    bw = 42
+    gap = (340 - n * bw) / max(n - 1, 1)
+    for i, (r, v) in enumerate(syms):
+        x = 5 + i * (bw + gap)
+        bg = CYAN_PALE if i % 2 == 0 else LAV_PALE
+        col = CYAN_DARK if i % 2 == 0 else LAV
+        parts.append(f'<rect x="{x:.1f}" y="4" width="{bw}" height="34" rx="6" fill="{bg}" stroke="{col}" stroke-width="1.4"/>')
+        parts.append(f'<text x="{x+bw/2:.1f}" y="20" text-anchor="middle" font-family="Fraunces,serif" font-size="12" font-weight="800" fill="{col}">{r}</text>')
+        parts.append(f'<text x="{x+bw/2:.1f}" y="33" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="{INK}">{v}</text>')
+    # Bottom rule pills
+    parts.append(f'<rect x="6" y="46" width="164" height="24" rx="6" fill="{ROSE_PALE}" stroke="{ROSE}" stroke-width="1.2"/>')
+    parts.append(f'<text x="88" y="61" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.8" font-weight="800" fill="{ROSE}">La STÂNGA = SCAZI: IV = 5-1 = 4</text>')
+    parts.append(f'<rect x="180" y="46" width="164" height="24" rx="6" fill="{MINT_PALE}" stroke="{MINT}" stroke-width="1.2"/>')
+    parts.append(f'<text x="262" y="61" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.8" font-weight="800" fill="{MINT}">La DREAPTA = ADUNI: VI = 5+1 = 6</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def arithmetic_mean_svg() -> str:
+    """Intuitive visual leveling for Arithmetic Mean: bars (4, 8, 6) level out to dashed line at 6."""
+    parts = ['<svg viewBox="0 0 350 76" width="100%" style="display:block; max-height:24mm;">']
+    # Left bars: 4, 8, 6
+    base_y = 60
+    scale = 5.5
+    bars = [(22, 4, CYAN), (62, 8, ROSE), (102, 6, LAV)]
+    for x, val, col in bars:
+        h = val * scale
+        parts.append(f'<rect x="{x}" y="{base_y-h:.1f}" width="26" height="{h:.1f}" rx="3" fill="{col}" opacity="0.85"/>')
+        parts.append(f'<text x="{x+13}" y="{base_y-h-3:.1f}" text-anchor="middle" font-family="Fraunces,serif" font-size="9" font-weight="700" fill="{col}">{val}</text>')
+    # Mean line at 6
+    my = base_y - 6 * scale
+    parts.append(f'<line x1="14" y1="{my:.1f}" x2="138" y2="{my:.1f}" stroke="{INK}" stroke-width="1.4" stroke-dasharray="3 2"/>')
+    # Arrow -> leveled
+    parts.append(f'<line x1="152" y1="38" x2="178" y2="38" stroke="{INK}" stroke-width="1.6"/>')
+    parts.append(f'<polygon points="176,34 182,38 176,42" fill="{INK}"/>')
+    parts.append(f'<text x="166" y="31" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.8" font-weight="800" fill="{MUTED}">egale!</text>')
+    # Right leveled bars: 6, 6, 6
+    for i in range(3):
+        x = 194 + i * 36
+        h = 6 * scale
+        parts.append(f'<rect x="{x}" y="{base_y-h:.1f}" width="26" height="{h:.1f}" rx="3" fill="{MINT_PALE}" stroke="{MINT}" stroke-width="1.4"/>')
+        parts.append(f'<text x="{x+13}" y="{base_y-h/2+3:.1f}" text-anchor="middle" font-family="Fraunces,serif" font-size="9.5" font-weight="800" fill="{MINT}">6</text>')
+    parts.append(f'<text x="326" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" font-weight="800" fill="{MINT}">MEDIA</text>')
+    parts.append(f'<text x="326" y="48" text-anchor="middle" font-family="Fraunces,serif" font-size="11" font-weight="800" fill="{INK}">= 6</text>')
+    parts.append(f'<text x="175" y="72" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.5" font-weight="700" fill="{MUTED}">(4 + 8 + 6) : 3 = 18 : 3 = 6 · Nivelezi toate coloanele la aceeași înălțime!</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def triangle_perimeter_svg() -> str:
+    """Labeled triangle with sides 5 cm, 7 cm, 9 cm and P = 21 cm."""
+    parts = ['<svg viewBox="0 0 340 72" width="100%" style="display:block; max-height:23mm;">']
+    parts.append(f'<polygon points="40,58 148,58 84,12" fill="{CYAN_PALE}" stroke="{CYAN_DARK}" stroke-width="2" stroke-linejoin="round"/>')
+    parts.append(f'<text x="52" y="34" text-anchor="end" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" fill="{ROSE}">a = 5 cm</text>')
+    parts.append(f'<text x="122" y="34" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" fill="{LAV}">b = 7 cm</text>')
+    parts.append(f'<text x="94" y="69" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" fill="{CYAN_DARK}">c = 9 cm</text>')
+    # Formula card on right
+    parts.append(f'<rect x="186" y="10" width="148" height="52" rx="8" fill="#F6F4FB" stroke="#D9D3EA" stroke-width="1.2"/>')
+    parts.append(f'<text x="260" y="26" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.6" font-weight="800" fill="{MUTED}">ADUNI TOATE CELE 3 LATURI</text>')
+    parts.append(f'<text x="260" y="42" text-anchor="middle" font-family="Fraunces,serif" font-size="10.5" font-weight="700" fill="{INK}">P = 5 + 7 + 9 = <tspan fill="{CYAN_DARK}">21 cm</tspan></text>')
+    parts.append(f'<text x="260" y="55" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" fill="{MUTED}">Laturi egale? Împarți P la 3!</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def story_mountain_svg() -> str:
+    """Visual Story Mountain for Narrative Text / Compunere: Inceput -> Intriga -> Punct culminant -> Incheiere."""
+    parts = ['<svg viewBox="0 0 350 76" width="100%" style="display:block; max-height:24mm;">']
+    # Mountain path
+    parts.append(f'<path d="M 18 60 L 106 42 L 194 14 L 274 44 L 332 60" fill="none" stroke="{ROSE}" stroke-width="2.4" stroke-linejoin="round"/>')
+    parts.append(f'<path d="M 18 60 L 106 42 L 194 14 L 274 44 L 332 60 L 332 66 L 18 66 Z" fill="{ROSE_PALE}" opacity="0.65"/>')
+    pts = [
+        (36, 56, "1. ÎNCEPUT", "Cine? Unde? Când?", CYAN_DARK),
+        (114, 38, "2. INTRIGĂ", "Apare problema", LAV),
+        (194, 14, "3. PUNCT CULMINANT", "Momentul maxim!", ROSE),
+        (294, 50, "4. ÎNCHEIERE", "Cum s-a rezolvat", MINT),
+    ]
+    for x, y, lbl, sub, col in pts:
+        parts.append(f'<circle cx="{x}" cy="{y}" r="4.5" fill="{col}" stroke="#FFF" stroke-width="1.4"/>')
+        ty = y - 8 if lbl.startswith("3") else (y - 12 if lbl.startswith("2") else y + 14)
+        parts.append(f'<text x="{x}" y="{ty}" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.2" font-weight="800" fill="{col}">{lbl}</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def poem_anatomy_svg() -> str:
+    """Annotated 4-line stanza showing Vers, Strofa, and color-coded Rima."""
+    parts = ['<svg viewBox="0 0 350 78" width="100%" style="display:block; max-height:25mm;">']
+    parts.append(f'<rect x="10" y="6" width="196" height="66" rx="7" fill="{ROSE_PALE}" stroke="{ROSE}" stroke-width="1.3"/>')
+    lines = [
+        ("Somnoroase păsărele", "ele", ROSE),
+        ("Pe la cuiburi se adună,", "ună", CYAN_DARK),
+        ("Se ascund în rămurele —", "ele", ROSE),
+        ("Noapte bună!", "ună", CYAN_DARK),
+    ]
+    for i, (txt, rima, col) in enumerate(lines):
+        y = 21 + i * 14
+        parts.append(f'<text x="20" y="{y}" font-family="Fraunces,serif" font-size="8.6" fill="{INK}">{txt}</text>')
+        parts.append(f'<rect x="164" y="{y-8.5}" width="34" height="11" rx="4" fill="#FFFFFF" stroke="{col}" stroke-width="1"/>')
+        parts.append(f'<text x="181" y="{y-0.5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.8" font-weight="800" fill="{col}">-{rima}</text>')
+    # Brace & callouts on right
+    parts.append(f'<path d="M 212 10 Q 218 10 218 20 L 218 34 Q 218 39 224 39 Q 218 39 218 44 L 218 58 Q 218 68 212 68" fill="none" stroke="{INK}" stroke-width="1.4"/>')
+    parts.append(f'<text x="230" y="22" font-family="Inter,sans-serif" font-size="7.8" font-weight="800" fill="{CYAN_DARK}">● 1 rând = 1 VERS</text>')
+    parts.append(f'<text x="230" y="42" font-family="Inter,sans-serif" font-size="7.8" font-weight="800" fill="{INK}">● 4 versuri = 1 STROFĂ</text>')
+    parts.append(f'<text x="230" y="62" font-family="Inter,sans-serif" font-size="7.8" font-weight="800" fill="{ROSE}">● Final sonor = RIMĂ</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def functional_card_svg(kind: str = "bilet") -> str:
+    """Mini visual template for Bilet, Scrisoare/Invitatie, or Afis."""
+    parts = ['<svg viewBox="0 0 350 78" width="100%" style="display:block; max-height:25mm;">']
+    if kind == "afis":
+        parts.append(f'<rect x="18" y="4" width="144" height="70" rx="6" fill="{HONEY_PALE}" stroke="{HONEY}" stroke-width="1.6"/>')
+        parts.append(f'<rect x="28" y="11" width="124" height="16" rx="4" fill="{ROSE}"/>')
+        parts.append(f'<text x="90" y="22" text-anchor="middle" font-family="Fraunces,serif" font-size="8.5" font-weight="800" fill="#FFF">SERBAREA PRIMĂVERII</text>')
+        parts.append(f'<text x="90" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.2" font-weight="700" fill="{INK}">Când? Vineri, ora 10:00</text>')
+        parts.append(f'<text x="90" y="50" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.2" font-weight="700" fill="{INK}">Unde? Sala festivă</text>')
+        parts.append(f'<text x="90" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.8" fill="{MUTED}">Organizator: Clasa a III-a</text>')
+        notes = ["1. Titlu mare, vizibil de departe", "2. Când? (data și ora exactă)", "3. Unde? (locul evenimentului)", "4. Cine organizează / invită"]
+    else:
+        parts.append(f'<rect x="18" y="4" width="144" height="70" rx="6" fill="#FFFFFF" stroke="{CYAN}" stroke-width="1.5"/>')
+        parts.append(f'<text x="154" y="15" text-anchor="end" font-family="Inter,sans-serif" font-size="6.8" font-weight="700" fill="{MUTED}">14 mai 2026</text>')
+        parts.append(f'<text x="28" y="27" font-family="Fraunces,serif" font-size="8" font-weight="700" fill="{ROSE}">Dragă Andrei,</text>')
+        parts.append(f'<text x="28" y="41" font-family="Inter,sans-serif" font-size="7" fill="{INK}">Te invit sâmbătă la ora 15</text>')
+        parts.append(f'<text x="28" y="51" font-family="Inter,sans-serif" font-size="7" fill="{INK}">la ziua mea de naștere!</text>')
+        parts.append(f'<text x="154" y="66" text-anchor="end" font-family="Fraunces,serif" font-size="7.8" font-weight="700" fill="{CYAN_DARK}">Cu drag, Mara</text>')
+        notes = ["1. Data (în dreapta sus)", "2. Formula de adresare (+ virgulă!)", "3. Mesajul scurt și clar (ce, când, unde)", "4. Formula de încheiere & semnătura"]
+    for i, n in enumerate(notes):
+        parts.append(f'<text x="178" y="{19 + i*15}" font-family="Inter,sans-serif" font-size="7.8" font-weight="700" fill="{INK}">{n}</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
+def mind_map_svg() -> str:
+    """Radial pastel Mind Map for Istorie & Geografie (Clasa IV)."""
+    parts = ['<svg viewBox="0 0 350 82" width="100%" style="display:block; max-height:26mm;">']
+    branches = [
+        (64, 18, CYAN_PALE, CYAN_DARK, "1. UNDE?", "Hartă · Vecini · Relief"),
+        (286, 18, ROSE_PALE, ROSE, "2. CÂND?", "Ani-cheie · Epocă"),
+        (64, 64, LAV_PALE, LAV, "3. CINE?", "Domnitori · Popoare"),
+        (286, 64, MINT_PALE, MINT, "4. DE CE?", "Cauze → Urmări"),
+    ]
+    for bx, by, bg, col, t1, t2 in branches:
+        parts.append(f'<line x1="175" y1="41" x2="{bx}" y2="{by}" stroke="{col}" stroke-width="1.8"/>')
+        parts.append(f'<rect x="{bx-58}" y="{by-14}" width="116" height="28" rx="8" fill="{bg}" stroke="{col}" stroke-width="1.4"/>')
+        parts.append(f'<text x="{bx}" y="{by-2}" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.6" font-weight="800" fill="{col}">{t1}</text>')
+        parts.append(f'<text x="{bx}" y="{by+9}" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.8" fill="{INK}">{t2}</text>')
+    # Center bubble
+    parts.append(f'<ellipse cx="175" cy="41" rx="44" ry="20" fill="{HONEY_PALE}" stroke="{HONEY}" stroke-width="2"/>')
+    parts.append(f'<text x="175" y="39" text-anchor="middle" font-family="Fraunces,serif" font-size="9.5" font-weight="800" fill="#B56B14">TEMA</text>')
+    parts.append(f'<text x="175" y="50" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.8" font-weight="700" fill="{INK}">lecției</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+

@@ -3,6 +3,7 @@ from book_builder import build_grade
 from clock_svg import clock_svg, digital_pill
 from kids_art_svg import (hand_svg, dice_svg, icon_svg, croc_compare_svg, train_numbers_svg, ten_frame_svg, compare_lengths_svg, feather_stone_scale_svg, three_glasses_svg, clap_svg, tracing_card_svg, opposite_pair_svg)
 from visuals_svg import (staircase_order_svg, week_wheel_svg, book_anatomy_svg, base10_overview_svg, base10_two_digit_svg, abacus_svg, even_odd_pairs_svg, fraction_pie_svg, friendly_2d_svg, solid_3d_svg, ruler_cm_svg, perimeter_unrolled_svg, area_grid_svg, balance_scale_svg, seasons_wheel_svg, banknotes_svg, number_line_hops_svg, sentence_train_svg, word_family_tree_svg, CYAN, ROSE, LAV, HONEY, MINT)
+from visuals_svg import (sound_position_train_svg, punctuation_bubbles_svg, pencil_grip_svg)
 
 MATE_PAGES = [
     # p. 4
@@ -644,15 +645,14 @@ RO_PAGES = [
         "rule": "Vocalele sunt <strong>A, Ă, Â, E, I, Î, O, U</strong>. Le recunoști ușor pentru că le poți <strong>cânta prelung</strong> fără să oprești aerul!",
         "tip": "Fiecare silabă dintr-un cuvânt are nevoie de o vocală - fără vocale nu putem rosti cuvintele.",
         "work_kicker": "Cele 8 litere pentru vocale (cu exemple)", "work_class": "Clasa Pregătitoare",
-        "body_html": """
-        <div class="grid-4">
-          <div class="box-card" style="text-align:center;"><div class="big" style="color:var(--ro);">A</div><p class="desc">Albină</p></div>
-          <div class="box-card" style="text-align:center;"><div class="big" style="color:var(--ro);">Ă</div><p class="desc">M<strong>ă</strong>r</p></div>
-          <div class="box-card" style="text-align:center;"><div class="big" style="color:var(--ro);">E</div><p class="desc">Elefant</p></div>
-          <div class="box-card" style="text-align:center;"><div class="big" style="color:var(--ro);">I</div><p class="desc">Inimă</p></div>
-          <div class="box-card" style="text-align:center;"><div class="big" style="color:var(--ro);">Î / Â</div><p class="desc"><strong>Î</strong>nger · P<strong>â</strong>ine</p></div>
-          <div class="box-card" style="text-align:center;"><div class="big" style="color:var(--ro);">O</div><p class="desc">Ochelari</p></div>
-          <div class="box-card" style="text-align:center; grid-column:span 2;"><div class="big" style="color:var(--ro);">U</div><p class="desc">Urs · Umbrelă</p></div>
+        "body_html": f"""
+        <div class="grid-3">
+          <div class="box-card" style="text-align:center; padding:1.4mm;"><div style="display:flex; align-items:center; justify-content:center; gap:2mm;"><span class="big" style="font-size:18pt; color:var(--ro);">A</span>{icon_svg("bee", 26)}</div><p class="desc">Albină</p></div>
+          <div class="box-card" style="text-align:center; padding:1.4mm;"><div style="display:flex; align-items:center; justify-content:center; gap:2mm;"><span class="big" style="font-size:18pt; color:var(--ro);">Ă</span>{icon_svg("apple", 26)}</div><p class="desc">Măr</p></div>
+          <div class="box-card" style="text-align:center; padding:1.4mm;"><div style="display:flex; align-items:center; justify-content:center; gap:2mm;"><span class="big" style="font-size:18pt; color:var(--ro);">E</span>{icon_svg("elephant", 26)}</div><p class="desc">Elefant</p></div>
+          <div class="box-card" style="text-align:center; padding:1.4mm;"><div style="display:flex; align-items:center; justify-content:center; gap:2mm;"><span class="big" style="font-size:18pt; color:var(--mate);">I</span>{icon_svg("heart", 26)}</div><p class="desc">Inimă</p></div>
+          <div class="box-card" style="text-align:center; padding:1.4mm;"><div style="display:flex; align-items:center; justify-content:center; gap:2mm;"><span class="big" style="font-size:18pt; color:var(--mate);">O</span>{icon_svg("glasses", 26)}</div><p class="desc">Ochelari</p></div>
+          <div class="box-card" style="text-align:center; padding:1.4mm;"><div style="display:flex; align-items:center; justify-content:center; gap:2mm;"><span class="big" style="font-size:18pt; color:var(--minte);">U</span>{icon_svg("bear", 26)}</div><p class="desc">Urs · și <strong>Î / Â</strong></p></div>
         </div>
         """,
         "trap": {"no": "Uiți căciulița la Ă sau acoperișul la Î / Â", "yes": "A, Ă și Â sunt sunete diferite: „măr” nu e „mar”!", "note": "Semnul de deasupra schimbă complet sunetul și sensul cuvântului."},
@@ -691,22 +691,25 @@ RO_PAGES = [
         "rule": "Putem auzi un sunet în <strong>3 locuri</strong> dintr-un cuvânt: la <strong>început</strong> (primul), în <strong>mijloc</strong> sau la <strong>sfârșit</strong> (ultimul).",
         "tip": "Desenează 3 căsuțe pentru fiecare cuvânt și pune o bulină în căsuța unde se aude sunetul căutat!",
         "work_kicker": "Unde se ascunde sunetul „M”?", "work_class": "Clasa Pregătitoare",
-        "body_html": """
+        "body_html": f"""
         <div class="grid-3">
-          <div class="box-card" style="text-align:center;">
+          <div class="box-card" style="text-align:center; padding:1.5mm;">
             <div class="tag">La început</div>
-            <div class="big" style="color:var(--ro);"><strong>M</strong>ăr</div>
-            <p class="desc">● ○ ○</p>
+            {icon_svg("apple", 28)}
+            <p class="desc"><strong><span style="color:var(--ro);">M</span>ăr</strong></p>
+            {sound_position_train_svg(("M", "ă", "r"), 0)}
           </div>
-          <div class="box-card" style="text-align:center;">
+          <div class="box-card" style="text-align:center; padding:1.5mm;">
             <div class="tag">În mijloc</div>
-            <div class="big" style="color:var(--mate-dark);">că<strong>m</strong>ilă</div>
-            <p class="desc">○ ● ○</p>
+            {icon_svg("house", 28)}
+            <p class="desc"><strong>ca<span style="color:var(--ro);">m</span>eră</strong></p>
+            {sound_position_train_svg(("că", "m", "ilă"), 1)}
           </div>
-          <div class="box-card" style="text-align:center;">
+          <div class="box-card" style="text-align:center; padding:1.5mm;">
             <div class="tag">La sfârșit</div>
-            <div class="big" style="color:var(--minte-dark);">po<strong>m</strong></div>
-            <p class="desc">○ ○ ●</p>
+            {icon_svg("tree", 28)}
+            <p class="desc"><strong>po<span style="color:var(--ro);">m</span></strong></p>
+            {sound_position_train_svg(("p", "o", "m"), 2)}
           </div>
         </div>
         """,
@@ -863,11 +866,10 @@ RO_PAGES = [
         "rule": "Chiar și înainte să citești singur cărți lungi, recunoști cele 3 semne de la finalul propozițiilor: <strong>.</strong> (spune), <strong>?</strong> (întreabă), <strong>!</strong> (se miră / strigă).",
         "tip": "Când vezi <strong>?</strong>, ridici puțin vocea ca la o întrebare. Când vezi <strong>!</strong>, citești cu entuziasm!",
         "work_kicker": "Cum arată și ce înseamnă", "work_class": "Clasa Pregătitoare",
-        "body_html": """
-        <div class="grid-3">
-          <div class="box-card" style="text-align:center;"><div class="big" style="font-size:24pt; color:var(--mate);">.</div><div class="tag">Punct</div><p class="desc">Spune liniștit.</p></div>
-          <div class="box-card" style="text-align:center;"><div class="big" style="font-size:24pt; color:var(--ro);">?</div><div class="tag">Întrebare</div><p class="desc">Întreabă ceva.</p></div>
-          <div class="box-card" style="text-align:center;"><div class="big" style="font-size:24pt; color:var(--minte);">!</div><div class="tag">Mirare</div><p class="desc">Strigă sau se bucură!</p></div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.8mm 2mm;">
+          <div class="tag">Fiecare semn îți spune CU CE VOCE să citești propoziția!</div>
+          {punctuation_bubbles_svg()}
         </div>
         """,
         "trap": {"no": "Citești o întrebare pe același ton plat ca o propoziție simplă", "yes": "La „?” ridici vocea la final: „Mergem în parc?”", "note": "Intonația face citirea vie și ușor de înțeles."},
@@ -968,11 +970,10 @@ MINTE_PAGES = [
         "rule": "Creionul se ține ușor între <strong>degetul mare și arătător</strong>, sprijinit pe degetul mijlociu (priza în 3 degete). Spatele stă drept, iar cealaltă mână <strong>ține foaia</strong>!",
         "tip": "Distanța bună de la ochi la caiet este cam cât lungimea antebrațului copilului (de la cot la pumn).",
         "work_kicker": "Cele 3 verificări rapide la birou", "work_class": "Pregătitoare · Scriere",
-        "body_html": """
-        <div class="step-list">
-          <div class="step-item"><div class="step-dot">1</div><p><strong>Picioarele sprijinite:</strong> copilul stă comod pe scaun, fără să se culce pe masă.</p></div>
-          <div class="step-item"><div class="step-dot">2</div><p><strong>Mâna liberă ține caietul</strong> ca să nu fugă foaia când scrie.</p></div>
-          <div class="step-item"><div class="step-dot">3</div><p><strong>Lumină bună</strong> (din stânga pentru dreptaci, din dreapta pentru stângaci).</p></div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.8mm 2mm;">
+          <div class="tag">Verificare rapidă în 3 secunde înainte de scris</div>
+          {pencil_grip_svg()}
         </div>
         """,
         "trap": {"kind": "challenge", "head": "Sfat pentru părinți", "custom_row": "<span>Un creion triunghiular (mai gros) ajută degetele mici să prindă automat poziția corectă.</span>"},

@@ -1,4 +1,5 @@
 from visuals_svg import sentence_map_svg
+from visuals_svg import mind_map_svg
 """Clasa a IV-a RO - Partea III Minte rapida SmartyClub (10 pagini, p. 70-79)."""
 
 PAGES = [
@@ -84,12 +85,13 @@ PAGES = [
         "rule": "În clasa a IV-a apar Istoria și Geografia. În loc să tocești 2 pagini de text, desenează o <strong>hartă mentală</strong> pe o foaie orizontală: <strong>tema în mijloc</strong> + <strong>4 ramuri colorate</strong>!",
         "tip": "Fiecare ramură are doar <strong>cuvinte-cheie scurte</strong> (nu propoziții lungi) - vezi toată lecția dintr-o singură privire!",
         "work_kicker": "Exemplu: 4 ramuri pentru o lecție de Geografie", "work_class": "Clasa a IV-a · Memorie",
-        "body_html": """
-        <div class="grid-2">
-          <div class="box-card" style="border-left:2.5pt solid var(--mate);"><div class="tag">Ramura 1: Unde?</div><p class="desc">Așezare, vecini, limite pe hartă.</p></div>
-          <div class="box-card" style="border-left:2.5pt solid var(--ro);"><div class="tag">Ramura 2: Relief și Ape</div><p class="desc">Munți, dealuri, câmpii, râuri principale.</p></div>
-          <div class="box-card" style="border-left:2.5pt solid var(--minte);"><div class="tag">Ramura 3: Orașe / Oameni</div><p class="desc">Orașe importante, ocupații, tradiții.</p></div>
-          <div class="box-card" style="border-left:2.5pt solid var(--ok);"><div class="tag" style="color:var(--ok);">Ramura 4: 2 fapte speciale</div><p class="desc">Ceva unic de reținut (o rezervație, o cetate).</p></div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.8mm 2mm;">
+          <div class="tag">O lecție întreagă pe o singură pagină (4 ramuri colorate!)</div>
+          {mind_map_svg()}
+        </div>
+        <div class="box-card" style="padding:1.3mm 2mm; text-align:center;">
+          <p class="desc"><strong>Regula de aur:</strong> pui doar <strong>cuvinte-cheie</strong> pe ramuri (nu propoziții lungi) și 4 culori diferite - creierul reține poza!</p>
         </div>
         """,
         "trap": {"kind": "challenge", "head": "Testul de 60 de secunde", "custom_row": "<span>După ce faci harta mentală, întoarce foaia cu fața în jos și povestește cele 4 ramuri din memorie!</span>"},

@@ -2,6 +2,7 @@
 from visuals_svg import (base10_overview_svg, base10_two_digit_svg, abacus_svg, even_odd_pairs_svg, fraction_pie_svg, friendly_2d_svg, solid_3d_svg, ruler_cm_svg, perimeter_unrolled_svg, area_grid_svg, balance_scale_svg, seasons_wheel_svg, banknotes_svg, number_line_hops_svg, sentence_train_svg, word_family_tree_svg, CYAN, ROSE, LAV, HONEY, MINT)
 from visuals_svg import (order_of_ops_stairs_svg, figurative_sum_diff_svg, fraction_pie_svg, fraction_compare_bars_svg, coord_grid_svg, quadrilaterals_svg, unit_stairs_svg, balance_scale_svg, banknotes_svg, bar_chart_svg, CYAN, ROSE, LAV, MINT)
 from kids_art_svg import three_glasses_svg
+from visuals_svg import (roman_numerals_svg, unit_reduction_svg, triangle_perimeter_svg)
 
 PAGES = [
     # p. 4
@@ -71,16 +72,14 @@ PAGES = [
         "rule": "<strong>I = 1, V = 5, X = 10, L = 50, C = 100</strong>. Cifra mai mică la <strong>dreapta</strong> se <strong>adună</strong> (VI = 6); la <strong>stânga</strong> se <strong>scade</strong> (IV = 4).",
         "tip": "<strong>Regula de aur:</strong> I, X și C se pot repeta de <strong>cel mult 3 ori</strong> (III = 3, XXX = 30). V și L nu se repetă niciodată!",
         "work_kicker": "Tabelul cifrelor romane uzuale", "work_class": "Clasa a III-a · Cifre romane",
-        "body_html": """
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Cele 5 cifre romane din clasa a III-a și regula stânga / dreapta</div>
+          {roman_numerals_svg(full=False)}
+        </div>
         <div class="grid-2">
-          <div class="box-card">
-            <div class="tag">De la 1 la 10</div>
-            <p class="desc" style="line-height:1.65;">1 = <strong>I</strong> · 2 = <strong>II</strong> · 3 = <strong>III</strong> · 4 = <strong>IV</strong> · 5 = <strong>V</strong><br>6 = <strong>VI</strong> · 7 = <strong>VII</strong> · 8 = <strong>VIII</strong> · 9 = <strong>IX</strong> · 10 = <strong>X</strong></p>
-          </div>
-          <div class="box-card">
-            <div class="tag">Zeci și exemple</div>
-            <p class="desc" style="line-height:1.65;">20 = <strong>XX</strong> · 40 = <strong>XL</strong> · 50 = <strong>L</strong><br>90 = <strong>XC</strong> · 100 = <strong>C</strong><br>24 = <strong>XXIV</strong> · 49 = <strong>XLIX</strong></p>
-          </div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Exemple frecvente</div><p class="desc"><strong>IV</strong>=4 · <strong>IX</strong>=9 · <strong>XIV</strong>=14 · <strong>XIX</strong>=19 · <strong>XL</strong>=40 · <strong>XC</strong>=90</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Regula de 3</div><p class="desc">I, X, C se pot repeta de cel mult <strong>3 ori la rând</strong> (XXX = 30).</p></div>
         </div>
         """,
         "trap": {"no": "4 = IIII · 9 = VIIII · 40 = XXXX", "yes": "4 = IV · 9 = IX · 40 = XL (niciodată 4 simboluri identice la rând!)", "note": "Scăderile permise sunt: IV (4), IX (9), XL (40), XC (90)."},
@@ -516,10 +515,14 @@ PAGES = [
         "rule": "Când știi prețul (sau cantitatea) pentru <strong>mai multe obiecte egale</strong> și vrei să afli pentru alt număr de obiecte, afli ÎNTÂI <strong>pentru 1 singur obiect</strong>!",
         "tip": "Planul în 2 pași: <strong>Pasul 1 (împărțire)</strong> = cât costă 1 bucată; <strong>Pasul 2 (înmulțire)</strong> = cât costă toate bucățile cerute!",
         "work_kicker": "Exemplu: 4 caiete costă 28 de lei. Cât costă 7 caiete?", "work_class": "Clasa a III-a · Probleme",
-        "body_html": """
-        <div class="step-list">
-          <div class="step-item"><div class="step-dot">1</div><p><strong>Cât costă 1 caiet?</strong> (reducerea la unitate)<br>28 : 4 = <strong>7 lei</strong></p></div>
-          <div class="step-item"><div class="step-dot">2</div><p><strong>Cât costă 7 caiete?</strong><br>7 × 7 = <strong>49 de lei</strong></p></div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.8mm 2mm;">
+          <div class="tag">Drumul obligatoriu în 2 pași: întâi afli pentru 1 BUCATĂ!</div>
+          {unit_reduction_svg(with_motion=False)}
+        </div>
+        <div class="grid-2">
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Pasul 1 (Împărțire)</div><p class="desc">28 : 4 = <strong>7 lei</strong> (cât costă 1 singur caiet).</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Pasul 2 (Înmulțire)</div><p class="desc">7 × 7 = <strong>49 lei</strong> (cât costă 7 caiete).</p></div>
         </div>
         """,
         "trap": {"no": "Încerci să înmulțești 28 × 7 direct", "yes": "Întâi afli mereu cât costă UN SINGUR obiect (28 : 4 = 7 lei)!", "note": "Schema scurtă: 4 caiete ... 28 de lei / 1 caiet ... ? / 7 caiete ... ?"},
@@ -723,18 +726,14 @@ PAGES = [
         "rule": "<strong>Perimetrul triunghiului</strong> = suma celor 3 laturi (<strong>P = a + b + c</strong>). Dacă știi perimetrul pătratului, afli latura împărțind la <strong>4</strong>!",
         "tip": "La un dreptunghi, dacă știi <strong>P</strong> și <strong>L</strong>: calculează întâi <strong>P : 2 = L + l</strong>, apoi scade pe L ca să afli <strong>l</strong>!",
         "work_kicker": "Exemple inverse (aflarea laturii)", "work_class": "Clasa a III-a · Perimetrul",
-        "body_html": """
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Perimetrul triunghiului = suma celor 3 laturi</div>
+          {triangle_perimeter_svg()}
+        </div>
         <div class="grid-2">
-          <div class="box-card">
-            <div class="tag">Triunghi cu laturi 5, 7, 9 cm</div>
-            <div class="ex">P = 5 + 7 + 9 = <strong>21 cm</strong></div>
-            <p class="desc" style="margin-top:1.2mm;">Dacă toate cele 3 laturi sunt egale (8 cm): P = 3 × 8 = <strong>24 cm</strong>.</p>
-          </div>
-          <div class="box-card">
-            <div class="tag">Află latura pătratului cu P = 36 m</div>
-            <div class="ex">l = P : 4 = 36 : 4 = <strong>9 m</strong></div>
-            <p class="desc" style="margin-top:1.2mm;">Probă: 4 × 9 = 36 m ✓</p>
-          </div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Află latura pătratului (P = 36 m)</div><p class="desc">l = 36 : 4 = <strong>9 m</strong> (toate 4 laturile sunt egale!)</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Află o latură la dreptunghi</div><p class="desc">Calculezi <strong>P : 2 = L + l</strong>, apoi scazi latura cunoscută.</p></div>
         </div>
         """,
         "trap": {"no": "Uiți unitatea de măsură (cm, m) la finalul rezultatului", "yes": "Scrie mereu unitatea: P = 24 cm (sau 9 m)!", "note": "Toate laturile trebuie să fie în aceeași unitate înainte să le aduni."},

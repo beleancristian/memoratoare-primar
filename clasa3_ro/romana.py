@@ -1,6 +1,7 @@
 """Clasa a III-a RO - Partea II Limba si literatura romana (24 pagini, p. 42-65), OMEN 5003/2014."""
 from visuals_svg import (base10_overview_svg, base10_two_digit_svg, abacus_svg, even_odd_pairs_svg, fraction_pie_svg, friendly_2d_svg, solid_3d_svg, ruler_cm_svg, perimeter_unrolled_svg, area_grid_svg, balance_scale_svg, seasons_wheel_svg, banknotes_svg, number_line_hops_svg, sentence_train_svg, word_family_tree_svg, CYAN, ROSE, LAV, HONEY, MINT)
 from visuals_svg import communication_diagram_svg, verb_timeline_svg
+from visuals_svg import (story_mountain_svg, poem_anatomy_svg, functional_card_svg)
 
 PAGES = [
     # p. 42
@@ -320,11 +321,14 @@ PAGES = [
         "rule": "Textul narativ relatează <strong>întâmplări într-o ordine logică</strong>, cu <strong>personaje</strong>, <strong>timp</strong> și <strong>spațiu (loc)</strong>.",
         "tip": "Când analizezi un text narativ, notează rapid 4 întrebări pe ciornă: <strong>Când? Unde? Cine? Ce se întâmplă?</strong>",
         "work_kicker": "Structura în 3 părți", "work_class": "Clasa a III-a · Lectură",
-        "body_html": """
-        <div class="grid-3">
-          <div class="box-card"><div class="tag">1. Introducere</div><p class="desc">Când? Unde? Cine sunt personajele? (situația de la început)</p></div>
-          <div class="box-card"><div class="tag">2. Cuprins</div><p class="desc">Întâmplarea principală, obstacolul, dialogurile și acțiunile.</p></div>
-          <div class="box-card"><div class="tag">3. Încheiere</div><p class="desc">Cum se rezolvă totul și învățătura poveștii.</p></div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Muntele acțiunii în textul narativ</div>
+          {story_mountain_svg()}
+        </div>
+        <div class="grid-2">
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Întrebări-cheie</div><p class="desc"><strong>Cine?</strong> (personaje) · <strong>Unde? Când?</strong> (decor) · <strong>Ce s-a întâmplat?</strong></p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Firul logic</div><p class="desc">Fiecare fragment aduce o <strong>idee principală</strong> nouă.</p></div>
         </div>
         """,
         "trap": {"no": "Confunzi autorul cu personajul principal", "yes": "Autorul e omul care a scris textul; personajul trăiește în poveste!", "note": "Uneori povestea e spusă la persoana I („eu”), dar autorul și povestitorul sunt roluri diferite."},
@@ -397,11 +401,15 @@ PAGES = [
         "rule": "O compunere bună are <strong>un titlu potrivit</strong> și <strong>3 părți clar despărțite prin alineate</strong>: Introducere (2-3 propoziții), Cuprins (partea cea mai lungă) și Încheiere (concluzia / sentimentul tău).",
         "tip": "Îmbogățește compunerea cu <strong>2-3 expresii frumoase</strong> (ex.: <em>soare blând, covor de frunze, a zâmbit cu gura până la urechi</em>) și un scurt dialog!",
         "work_kicker": "Scheletul unei compuneri pentru calificativul FB", "work_class": "Clasa a III-a · Compunere",
-        "body_html": """
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Structura unei compuneri reușite (3 părți = 3+ alineate!)</div>
+          {story_mountain_svg()}
+        </div>
         <div class="grid-3">
-          <div class="box-card"><div class="tag">1. Introducere</div><p class="desc">Când? Unde? Cine? (ex.: <em>Într-o sâmbătă senină de toamnă, am plecat cu familia în pădure.</em>)</p></div>
-          <div class="box-card"><div class="tag">2. Cuprins</div><p class="desc">Ce s-a întâmplat pas cu pas + o mică provocare / surpriză + 2 replici de dialog.</p></div>
-          <div class="box-card"><div class="tag">3. Încheiere</div><p class="desc">Cum s-a terminat ziua și ce ai simțit (<em>Nu voi uita niciodată acea aventură!</em>).</p></div>
+          <div class="box-card" style="padding:1.4mm 1.6mm;"><div class="tag">1. Introducere</div><p class="desc">Timpul, locul, personajele (2-3 propoziții).</p></div>
+          <div class="box-card" style="padding:1.4mm 1.6mm;"><div class="tag">2. Cuprins</div><p class="desc">Întâmplarea pas cu pas + un scurt dialog.</p></div>
+          <div class="box-card" style="padding:1.4mm 1.6mm;"><div class="tag">3. Încheiere</div><p class="desc">Sfârșitul + ce ai simțit / învățat.</p></div>
         </div>
         """,
         "trap": {"no": "Scrii tot textul într-un singur bloc, fără alineate", "yes": "Fiecare parte (Introducere, Cuprins, Încheiere) începe cu ALINEAT nou!", "note": "Recitește compunerea la final ca să verifici ortogramele și să scoți repetițiile."},
@@ -413,22 +421,14 @@ PAGES = [
         "rule": "Fiecare are un format clar: <strong>scrisoarea</strong> are loc și dată, adresare, cuprins, încheiere și semnătură. <strong>Invitația</strong> răspunde la: <em>Cine? Ce? Când? Unde?</em>",
         "tip": "Pe <strong>cartea poștală</strong> (vedere): în stânga scrii mesajul scurt, iar în dreapta scrii <strong>adresa destinatarului</strong>!",
         "work_kicker": "Elementele obligatorii ale scrisorii și invitației", "work_class": "Clasa a III-a · Scriere",
-        "body_html": """
+        "body_html": f"""
+        <div class="box-card" style="padding:1.8mm 2mm;">
+          <div class="tag">Machetă vizuală: data, formula de adresare, conținutul, semnătura</div>
+          {functional_card_svg("bilet")}
+        </div>
         <div class="grid-2">
-          <div class="paper-sheet">
-            <div class="tag" style="color:var(--ro-dark);">Scrisoarea</div>
-            <div class="r">Târgu Mureș, 15 mai 2026</div>
-            <div><strong>Dragă bunicule,</strong></div>
-            <div>Îți scriu să îți spun că am luat FB la test...</div>
-            <div class="r" style="color:var(--ink);"><strong>Cu drag, Radu</strong></div>
-          </div>
-          <div class="paper-sheet">
-            <div class="tag" style="color:var(--mate-dark);">Invitația</div>
-            <div class="c">INVITAȚIE</div>
-            <div>Te invit la ziua mea de naștere!</div>
-            <div><strong>Când?</strong> Sâmbătă, ora 16:00</div>
-            <div><strong>Unde?</strong> Str. Florilor nr. 8 · <strong>Mara</strong></div>
-          </div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Scrisoarea</div><p class="desc">Mai lungă, pusă în plic (cu <strong>expeditor</strong> și <strong>destinatar</strong>).</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Invitația</div><p class="desc">Spune clar <strong>ce, când, unde</strong> și cine te așteaptă.</p></div>
         </div>
         """,
         "trap": {"no": "Uiți locul și data la scrisoare sau ora la invitație", "yes": "Scrisoare = Loc, dată + Adresare + Conținut + Încheiere + Semnătură", "note": "După „Dragă bunicule,” pui virgulă și treci pe rând nou!"},
@@ -440,21 +440,14 @@ PAGES = [
         "rule": "<strong>Jurnalul</strong> este un caiet personal în care notezi, pe zile, întâmplări și ce ai simțit (la persoana I: <em>eu</em>). <strong>Afișul</strong> anunță public un eveniment cu titlu mare și detalii clare.",
         "tip": "O pagină de jurnal începe mereu cu <strong>data</strong> (ex.: <em>Marți, 12 octombrie</em>) și formula <strong>„Dragă jurnalule,”</strong>.",
         "work_kicker": "Cele 2 modele funcționale", "work_class": "Clasa a III-a · Scriere",
-        "body_html": """
-        <div class="grid-2">
-          <div class="paper-sheet">
-            <div class="tag" style="color:var(--minte-dark);">Pagină de jurnal</div>
-            <div class="r">Vineri, 10 aprilie</div>
-            <div><strong>Dragă jurnalule,</strong></div>
-            <div>Azi am mers cu clasa la grădina zoologică. Cel mai mult mi-au plăcut girafele...</div>
-          </div>
-          <div class="paper-sheet">
-            <div class="tag" style="color:var(--ro-dark);">Afișul</div>
-            <div class="c">TÂRGUL DE CĂRȚI AL ȘCOLII</div>
-            <div><strong>Când?</strong> Joi, 22 aprilie, 10:00-13:00</div>
-            <div><strong>Unde?</strong> Curtea școlii</div>
-            <div><strong>Organizator:</strong> Clasa a III-a B</div>
-          </div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.8mm 2mm;">
+          <div class="tag">Model vizual de afiș (structură clară, vizibilă de departe)</div>
+          {functional_card_svg("afis")}
+        </div>
+        <div class="box-card" style="padding:1.4mm 2mm;">
+          <div class="tag">Fila de jurnal</div>
+          <p class="desc">Începe mereu cu <strong>data</strong> (<em>Dragă jurnalule,</em>), povestește la <strong>persoana I („eu”)</strong> fapte și emoții reale.</p>
         </div>
         """,
         "trap": {"no": "Scrii un roman întreg pe un afiș", "yes": "Afișul trebuie să fie scurt, aerisit și lizibil de la distanță (CE, CÂND, UNDE, CINE)!", "note": "În jurnal poți scrie sincer despre emoțiile tale - e spațiul tău personal."},

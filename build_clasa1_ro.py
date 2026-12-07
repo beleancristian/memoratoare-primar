@@ -4,6 +4,7 @@ from clock_svg import clock_svg, digital_pill
 from visuals_svg import (base10_overview_svg, base10_two_digit_svg, abacus_svg, even_odd_pairs_svg, fraction_pie_svg, friendly_2d_svg, solid_3d_svg, ruler_cm_svg, perimeter_unrolled_svg, area_grid_svg, balance_scale_svg, seasons_wheel_svg, banknotes_svg, number_line_hops_svg, sentence_train_svg, word_family_tree_svg, CYAN, ROSE, LAV, HONEY, MINT)
 from visuals_svg import (staircase_order_svg, part_whole_bar_svg, notebook_page_svg)
 from kids_art_svg import (ten_frame_svg, three_glasses_svg)
+from visuals_svg import (punctuation_bubbles_svg, functional_card_svg)
 
 MATE_PAGES = [
     # p. 4
@@ -908,11 +909,13 @@ RO_PAGES = [
         "rule": "<strong>Punctul (.)</strong> încheie o propoziție care spune ceva. <strong>Semnul întrebării (?)</strong> pune o întrebare. <strong>Semnul exclamării (!)</strong> arată mirare, bucurie sau poruncă.",
         "tip": "După <strong>. ? !</strong>, următoarea propoziție începe cu <strong>literă mare</strong>!",
         "work_kicker": "Cele 3 semne de final", "work_class": "Clasa I · Punctuație",
-        "body_html": """
-        <div class="grid-3">
-          <div class="box-card" style="text-align:center;"><div class="big" style="font-size:22pt; color:var(--mate);">.</div><div class="ex">Eu citesc<strong>.</strong></div></div>
-          <div class="box-card" style="text-align:center;"><div class="big" style="font-size:22pt; color:var(--ro);">?</div><div class="ex">Ce citești<strong>?</strong></div></div>
-          <div class="box-card" style="text-align:center;"><div class="big" style="font-size:22pt; color:var(--minte);">!</div><div class="ex">Ce carte frumoasă<strong>!</strong></div></div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.8mm 2mm;">
+          <div class="tag">Cele 3 semne de la sfârșitul propoziției</div>
+          {punctuation_bubbles_svg()}
+        </div>
+        <div class="box-card" style="padding:1.4mm 2mm; text-align:center;">
+          <p class="desc">După <strong>.</strong> , <strong>?</strong> sau <strong>!</strong>, următoarea propoziție începe ÎNTOTDEAUNA cu <strong>literă mare</strong>!</p>
         </div>
         """,
         "trap": {"no": "Uiți punctul la finalul propoziției", "yes": "Orice propoziție are un „capac” la final: . ? sau !", "note": "Fără semn de punctuație, propoziția pare neterminată."},
@@ -969,21 +972,13 @@ RO_PAGES = [
         "rule": "<strong>Biletul</strong> transmite un mesaj scurt cuiva din familie. <strong>Felicitarea</strong> transmite o urare de ziua cuiva sau de sărbători.",
         "tip": "Nu uita să treci la început <strong>cui îi scrii</strong> și <strong>numele tău</strong> la sfârșit!",
         "work_kicker": "Două modele scurte", "work_class": "Clasa I · Scriere",
-        "body_html": """
-        <div class="grid-2">
-          <div class="paper-sheet">
-            <div class="tag" style="color:var(--ro-dark);">Biletul</div>
-            <div class="r">10 mai</div>
-            <div><strong>Dragă mamă,</strong></div>
-            <div>Sunt în curte cu bunicul.</div>
-            <div class="r" style="color:var(--ink);"><strong>Radu</strong></div>
-          </div>
-          <div class="paper-sheet">
-            <div class="tag" style="color:var(--mate-dark);">Felicitarea</div>
-            <div><strong>Dragă bunică,</strong></div>
-            <div>La mulți ani cu sănătate și bucurii!</div>
-            <div class="r" style="color:var(--ink);"><strong>Cu drag, Mara</strong></div>
-          </div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.8mm 2mm;">
+          <div class="tag">Model vizual de bilet / felicitare (4 părți esențiale)</div>
+          {functional_card_svg("bilet")}
+        </div>
+        <div class="box-card" style="padding:1.4mm 2mm; text-align:center;">
+          <p class="desc"><strong>Biletul</strong> anunță scurt ceva („Am plecat la parc”). <strong>Felicitarea</strong> urează ceva frumos de ziua cuiva sau de sărbători.</p>
         </div>
         """,
         "trap": {"no": "Uiți să te semnezi la final", "yes": "Semnătura stă mereu în dreapta jos!", "note": "Fără semnătură, cel care citește biletul nu știe de la cine e."},
@@ -995,12 +990,15 @@ RO_PAGES = [
         "rule": "<strong>Invitația</strong> este un mesaj scurt prin care chemi pe cineva la o zi de naștere, o serbare sau o expoziție. Ea trebuie să răspundă clar la <strong>4 întrebări</strong>: <em>Cine? Ce? Când? Unde?</em>",
         "tip": "Fără <strong>ziua, ora și locul</strong>, invitatul nu va ști când și unde să vină!",
         "work_kicker": "Model simplu de invitație pentru clasa I", "work_class": "Clasa I · Redactare",
-        "body_html": """
-        <div class="paper-sheet" style="font-size:8pt; line-height:1.5;">
-          <div class="c" style="font-size:9pt;">INVITAȚIE</div>
-          <p><strong>Dragă Alex,</strong></p>
-          <p>Te invit cu drag la <strong>ziua mea de naștere</strong> (ce?), <strong>sâmbătă, 14 mai, la ora 16:00</strong> (când?), la <strong>locul de joacă din parc</strong> (unde?).</p>
-          <p style="text-align:right;">Te aștept cu bucurie,<br><strong>Mara</strong></p>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.8mm 2mm;">
+          <div class="tag">Ce nu trebuie să lipsească niciodată dintr-o invitație</div>
+          {functional_card_svg("bilet")}
+        </div>
+        <div class="grid-3">
+          <div class="box-card" style="text-align:center; padding:1.4mm;"><div class="tag">CE?</div><p class="desc">Evenimentul (ziua mea, serbare)</p></div>
+          <div class="box-card" style="text-align:center; padding:1.4mm;"><div class="tag">CÂND?</div><p class="desc">Ziua, data și ora exactă</p></div>
+          <div class="box-card" style="text-align:center; padding:1.4mm;"><div class="tag">UNDE?</div><p class="desc">Locul + cine invită</p></div>
         </div>
         """,
         "trap": {"no": "Scrii „Te invit la ziua mea!” fără să treci ziua, ora sau locul", "yes": "Verifici cele 4 detalii: cui îi scrii, ce eveniment, când (zi + oră) și unde!", "note": "La final te semnezi clar, ca să știe cine a trimis invitația."},

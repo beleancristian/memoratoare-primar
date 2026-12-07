@@ -1,6 +1,7 @@
 """Partea II - Limba romana (p. 42-61): 20 de pagini pe programa oficiala Clasa a II-a."""
 from visuals_svg import sentence_train_svg, word_family_tree_svg
 from visuals_svg import notebook_page_svg
+from visuals_svg import (story_mountain_svg, poem_anatomy_svg, functional_card_svg)
 
 PAGES = [
     # p. 42 - Alfabetul si ordinea alfabetica
@@ -561,27 +562,14 @@ PAGES = [
         "tip": "Orice poveste are 3 părți clare: <strong>Începutul</strong> (cine, unde, când), <strong>Cuprinsul</strong> (ce se întâmplă) și <strong>Încheierea</strong> (cum se termină).",
         "work_kicker": "Harta unei povestiri (cele 5 întrebări)",
         "work_class": "Clasa a II-a · Lectură",
-        "body_html": """
-        <div class="grid-3">
-          <div class="box-card">
-            <div class="tag">1. Începutul (Introducere)</div>
-            <p class="desc">Aflăm <strong>când</strong>, <strong>unde</strong> și <strong>cine</strong> sunt personajele.</p>
-            <div class="ex">„Într-o zi de toamnă, în pădure...”</div>
-          </div>
-          <div class="box-card">
-            <div class="tag">2. Cuprinsul (Întâmplarea)</div>
-            <p class="desc">Aici apar acțiunile, dialogurile și problema de rezolvat.</p>
-            <div class="ex">„Deodată, ariciul a auzit...”</div>
-          </div>
-          <div class="box-card">
-            <div class="tag">3. Încheierea (Finalul)</div>
-            <p class="desc">Cum se rezolvă totul și ce au învățat personajele.</p>
-            <div class="ex">„De atunci, au rămas prieteni.”</div>
-          </div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Muntele poveștii (firul oricărei povestiri)</div>
+          {story_mountain_svg()}
         </div>
-        <div class="box-card">
-          <div class="tag">Întrebări rapide pe text</div>
-          <p class="desc"><strong>Personaje</strong> = cine participă la întâmplare · <strong>Timp</strong> = când? · <strong>Loc</strong> = unde? · <strong>Învățătură</strong> = ce ne transmite povestea?</p>
+        <div class="grid-2">
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Elementele textului</div><p class="desc"><strong>Titlu · Autor · Personaje</strong> (cine participă) · <strong>Loc &amp; Timp</strong>.</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Cum povestești</div><p class="desc">Respectă ordinea întâmplărilor: <strong>început → cuprins → încheiere</strong>.</p></div>
         </div>
         """,
         "trap": {
@@ -600,25 +588,13 @@ PAGES = [
         "tip": "<strong>Rima</strong> înseamnă potrivirea sunetelor de la <strong>sfârșitul versurilor</strong> (<em>soare / floare</em>, <em>vânt / pământ</em>).",
         "work_kicker": "Cum recunoști elementele unei poezii",
         "work_class": "Clasa a II-a · Lectură",
-        "body_html": """
-        <div class="grid-2">
-          <div class="box-card" style="background:var(--ro-pale); border-color:var(--ro-badge);">
-            <div class="tag">Exemplu de strofă (4 versuri)</div>
-            <p class="desc" style="color:var(--ink); font-style:italic; line-height:1.65; font-size:8.3pt;">
-              „Zboară fulgii din <strong style="color:var(--ro);">nor</strong>, &nbsp;(versul 1)<br>
-              Peste satul alb, u<strong style="color:var(--ro);">șor</strong>, &nbsp;(versul 2)<br>
-              Iarna așterne alb <strong style="color:var(--mate-dark);">covor</strong> &nbsp;(versul 3)<br>
-              Până sus, pe delu<strong style="color:var(--mate-dark);">șor</strong>.” (versul 4)
-            </p>
-          </div>
-          <div class="box-card">
-            <div class="tag">Cele 3 cuvinte-cheie</div>
-            <p class="desc" style="line-height:1.58;">
-              • <strong>Vers</strong> = un singur rând din poezie.<br>
-              • <strong>Strofă</strong> = o grupă de versuri (despărțită de alta printr-un rând liber).<br>
-              • <strong>Rimă</strong> = finaluri care sună la fel (<em>nor / ușor</em>).
-            </p>
-          </div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.8mm 2mm;">
+          <div class="tag">Anatomia unei strofe (exemplu: Mihai Eminescu)</div>
+          {poem_anatomy_svg()}
+        </div>
+        <div class="box-card" style="padding:1.3mm 2mm; text-align:center;">
+          <p class="desc">Poezia exprimă <strong>emoții, sentimente și tablouri din natură</strong>, cu muzicalitate și ritm.</p>
         </div>
         """,
         "trap": {
@@ -664,28 +640,14 @@ PAGES = [
         "tip": "La <strong>bilet</strong> nu uita cele 4 părți: <strong>Data</strong> (dreapta sus), <strong>Adresarea</strong> (Dragă...), <strong>Mesajul scurt</strong>, <strong>Semnătura</strong> (dreapta jos).",
         "work_kicker": "Cele 3 modele vizuale pe care le poți copia ca structură",
         "work_class": "Clasa a II-a · Scriere",
-        "body_html": """
-        <div class="grid-3">
-          <div class="paper-sheet">
-            <div class="tag" style="color:var(--ro-dark); margin-bottom:1mm;">1. Biletul</div>
-            <div class="r">12 mai 2026</div>
-            <div><strong>Dragă mamă,</strong></div>
-            <div>Am mers la bibliotecă cu Radu. Mă întorc la ora 16.</div>
-            <div class="r" style="margin-top:1.5mm; color:var(--ink);"><strong>Mara</strong></div>
-          </div>
-          <div class="paper-sheet">
-            <div class="tag" style="color:var(--mate-dark); margin-bottom:1mm;">2. Felicitarea</div>
-            <div><strong>Dragă bunică,</strong></div>
-            <div>Îți urez La mulți ani, sănătate și multe bucurii!</div>
-            <div class="r" style="margin-top:2mm; color:var(--ink);"><strong>Cu drag, Vlad</strong></div>
-          </div>
-          <div class="paper-sheet">
-            <div class="tag" style="color:var(--minte-dark); margin-bottom:1mm;">3. Afișul</div>
-            <div class="c">SERBAREA DE IARNĂ</div>
-            <div><strong>Când?</strong> 18 dec., ora 10</div>
-            <div><strong>Unde?</strong> Sala festivă</div>
-            <div><strong>Cine?</strong> Clasa a II-a A</div>
-          </div>
+        "body_html": f"""
+        <div class="box-card" style="padding:1.6mm 2mm;">
+          <div class="tag">Model vizual de afiș (informează publicul dintr-o privire)</div>
+          {functional_card_svg("afis")}
+        </div>
+        <div class="grid-2">
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Biletul</div><p class="desc">Dată + adresare + mesaj scurt + semnătură.</p></div>
+          <div class="box-card" style="padding:1.4mm 1.8mm;"><div class="tag">Felicitarea</div><p class="desc">Urare caldă de ziua cuiva sau de sărbători + semnătură.</p></div>
         </div>
         """,
         "trap": {
