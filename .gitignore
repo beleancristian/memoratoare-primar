@@ -1,0 +1,19 @@
+# Artefacte generate (se regenereaza in cateva secunde din scripturile build_*_ro.py; PDF-urile finale stau in Google Drive)
+*.pdf
+*.html
+*_text.txt
+chunk_*.txt
+_chk_*.html
+
+# Contact sheets & previews temporare (pastram doar cele 3 miniaturi din docs/previews/)
+sheets_*/
+preview/
+preview_new/
+proofread_chunks/
+
+# Python & OS
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+desktop.ini
