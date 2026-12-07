@@ -93,6 +93,28 @@ def make_contact_sheets(pdf_path: Path, out_dir: Path, per_sheet: int = 12):
     doc.close()
 
 
+def copy_to_drive(pdf_out: Path, target_pdf: Path) -> str:
+    """Un singur PDF pe caiet în Drive, fără -v2 (regula lui Cristian). Dacă e deschis, spune clar și nu face copie."""
+    try:
+        shutil.copy2(pdf_out, target_pdf)
+        return f"Copied -> {target_pdf}"
+    except PermissionError:
+        return (f"NU S-A COPIAT: {target_pdf.name} e deschis (închide-l și rulează din nou). "
+                f"PDF-ul nou e în {pdf_out}")
+
+
+def run_drawing_check(html_path: Path) -> None:
+    """Verificarea desenelor (repetări, pagini fără desen) rulează singură la fiecare build."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("verifica_desene", DEV_DIR / "scripts" / "verifica_desene.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.check(str(html_path))
+    except Exception as e:  # verificarea nu oprește build-ul
+        print(f"  (verificarea desenelor nu a rulat: {e})")
+
+
 def build_grade(
     slug: str,
     pdf_name: str,
@@ -184,10 +206,7 @@ def build_grade(
 
     DRIVE_DIR.mkdir(parents=True, exist_ok=True)
     target_pdf = DRIVE_DIR / pdf_name
-    try:
-        shutil.copy2(pdf_out, target_pdf)
-    except PermissionError:
-        target_pdf = DRIVE_DIR / pdf_name.replace(".pdf", "-v2.pdf")
-        shutil.copy2(pdf_out, target_pdf)
-    print(f"[{grade_title}] {n_pdf} pages ({n_pdf//2} duplex sheets) | Overflow: {ov} | Copied -> {target_pdf}")
+    copied = copy_to_drive(pdf_out, target_pdf)
+    print(f"[{grade_title}] {n_pdf} pages ({n_pdf//2} duplex sheets) | Overflow: {ov} | {copied}")
+    run_drawing_check(html_out)
     return ov

@@ -1203,6 +1203,10 @@ TOC_MINTE = [
     ("Jocuri de concentrare, listă de verificare, progres", "59-61"),
 ]
 
+from clasa1_val4 import add_val4, add_pass2
+add_val4(MATE_PAGES, RO_PAGES, MINTE_PAGES)
+add_pass2(MATE_PAGES + RO_PAGES + MINTE_PAGES)
+
 if __name__ == "__main__":
     build_grade(
         slug="clasa1_ro",

@@ -1046,6 +1046,9 @@ TOC_MINTE = [
     ("Harta progresului meu", "49"),
 ]
 
+from kids_art_val4 import add_val4
+add_val4(MATE_PAGES, RO_PAGES, MINTE_PAGES)
+
 if __name__ == "__main__":
     build_grade(
         slug="pregatitoare_ro",

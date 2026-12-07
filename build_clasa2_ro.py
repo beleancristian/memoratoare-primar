@@ -14,6 +14,9 @@ from template_book import (
     wrap_html,
 )
 from clasa2_ro import mate_1, mate_2, mate_3, romana, minte_rapida
+from clasa2_val4 import add_val4, add_pass2
+add_val4(mate_1.PAGES + mate_2.PAGES + mate_3.PAGES + romana.PAGES + minte_rapida.PAGES)
+add_pass2(mate_1.PAGES + mate_2.PAGES + mate_3.PAGES + romana.PAGES + minte_rapida.PAGES)
 
 DEV_DIR = Path(r"./local")
 HTML_OUT = DEV_DIR / "clasa2_ro_full.html"
@@ -215,8 +218,9 @@ def main():
     make_contact_sheets(PDF_OUT, SHEETS_DIR, per_sheet=12)
 
     DRIVE_OUT.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(PDF_OUT, DRIVE_OUT)
-    print(f"Copied to Drive: {DRIVE_OUT}")
+    from book_builder import copy_to_drive, run_drawing_check
+    print(copy_to_drive(PDF_OUT, DRIVE_OUT))
+    run_drawing_check(HTML_OUT)
 
 
 if __name__ == "__main__":

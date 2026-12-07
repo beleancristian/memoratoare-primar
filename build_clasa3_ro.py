@@ -1,6 +1,8 @@
 """Build script pentru Memorator de birou SmartyClub · Clasa a III-a (RO, 78 pagini)."""
 from book_builder import build_grade
 from clasa3_ro import mate, romana, minte
+from clasa3_val4 import add_val4
+add_val4(mate.PAGES + romana.PAGES + minte.PAGES)
 
 TOC_MATE = [
     ("Numere 0-10.000, comparare, rotunjire, cifre romane", "4-7"),

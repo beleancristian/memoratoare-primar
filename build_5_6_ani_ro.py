@@ -905,6 +905,9 @@ TOC_MINTE = [
     ("Micul independent și harta exploratorului", "42-43"),
 ]
 
+from cinci_sase_val4 import add_val4
+add_val4(MATE_PAGES + RO_PAGES + MINTE_PAGES)
+
 if __name__ == "__main__":
     build_grade(
         slug="5_6_ani_ro",

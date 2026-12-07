@@ -1070,17 +1070,27 @@ def pencil_grip_svg() -> str:
     # Left: Pencil + 3 finger dots
     parts.append(f'<rect x="6" y="4" width="164" height="66" rx="8" fill="{CYAN_PALE}" stroke="{CYAN}" stroke-width="1.3"/>')
     parts.append(f'<text x="88" y="17" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.6" font-weight="800" fill="{CYAN_DARK}">PRINDEREA ÎN 3 DEGETE</text>')
-    # Angled pencil
-    parts.append(f'<polygon points="32,54 42,48 92,24 98,32 48,56" fill="{HONEY}" stroke="{INK}" stroke-width="1.1"/>')
-    parts.append(f'<polygon points="32,54 42,48 48,56" fill="{ROSE_PALE}" stroke="{INK}" stroke-width="1"/>')
-    parts.append(f'<circle cx="32" cy="54" r="2" fill="{INK}"/>')
-    # 3 finger badges
-    parts.append(f'<circle cx="56" cy="40" r="6" fill="{ROSE}"/><text x="56" y="42.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="#FFF">1</text>')
-    parts.append(f'<circle cx="70" cy="34" r="6" fill="{CYAN_DARK}"/><text x="70" y="36.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="#FFF">2</text>')
-    parts.append(f'<circle cx="64" cy="53" r="6" fill="{LAV}"/><text x="64" y="55.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="800" fill="#FFF">3</text>')
-    parts.append(f'<text x="132" y="36" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="700" fill="{INK}">1. Mare</text>')
-    parts.append(f'<text x="132" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="700" fill="{INK}">2. Arătător</text>')
-    parts.append(f'<text x="132" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="7" font-weight="700" fill="{INK}">3. Sprijin jos</text>')
+    # Creion inclinat, tinut in 3 degete (desenat orizontal, apoi rotit)
+    g = []
+    g.append(f'<polygon points="0,0 9,-3 9,3" fill="{INK}"/>')  # mina
+    g.append(f'<polygon points="9,-3 24,-7.5 24,7.5 9,3" fill="#F3D9B1" stroke="#B9895A" stroke-width="0.8" stroke-linejoin="round"/>')  # lemnul ascutit
+    g.append(f'<path d="M 24 -7.5 L 24 7.5" stroke="#B9895A" stroke-width="0.8"/>')
+    g.append(f'<rect x="24" y="-7.5" width="86" height="15" fill="{HONEY}" stroke="#B56B14" stroke-width="0.9"/>')  # corp
+    g.append(f'<rect x="24" y="-7.5" width="86" height="5" fill="#F2B661"/>')  # fateta luminata
+    g.append(f'<rect x="110" y="-7.8" width="9" height="15.6" fill="#C9C4D6" stroke="{MUTED}" stroke-width="0.8"/>')  # inel metalic
+    g.append(f'<line x1="113" y1="-7.8" x2="113" y2="7.8" stroke="{MUTED}" stroke-width="0.6"/><line x1="116" y1="-7.8" x2="116" y2="7.8" stroke="{MUTED}" stroke-width="0.6"/>')
+    g.append(f'<path d="M 119 -7.5 L 128 -7.5 Q 133 -7.5 133 0 Q 133 7.5 128 7.5 L 119 7.5 Z" fill="#F4A6BF" stroke="{ROSE}" stroke-width="0.9"/>')  # guma
+    # locurile degetelor: puncte colorate pe creion, aproape de varf
+    g.append(f'<circle cx="40" cy="-7.5" r="4.6" fill="{CYAN_DARK}" stroke="#FFF" stroke-width="1.4"/>')
+    g.append(f'<circle cx="34" cy="0" r="4.6" fill="{ROSE}" stroke="#FFF" stroke-width="1.4"/>')
+    g.append(f'<circle cx="40" cy="7.5" r="4.6" fill="{LAV}" stroke="#FFF" stroke-width="1.4"/>')
+    parts.append(f'<g transform="translate(18,56) rotate(-22) scale(0.62)">' + "".join(g) + '</g>')
+    # zona de prindere
+    legend = [(ROSE, "Degetul mare", 31), (CYAN_DARK, "Arătătorul", 42), (LAV, "Mijlociul (sprijin)", 53)]
+    for col, txt, y in legend:
+        parts.append(f'<circle cx="103" cy="{y-2.4}" r="3.6" fill="{col}"/>')
+        parts.append(f'<text x="110" y="{y}" font-family="Inter,sans-serif" font-size="6.8" font-weight="700" fill="{INK}">{txt}</text>')
+    parts.append(f'<text x="103" y="64" font-family="Inter,sans-serif" font-size="6" font-weight="600" fill="{MUTED}">aproape de vârf</text>')
     # Right: Posture icons
     parts.append(f'<rect x="180" y="4" width="164" height="66" rx="8" fill="{LAV_PALE}" stroke="{LAV}" stroke-width="1.3"/>')
     parts.append(f'<text x="262" y="17" text-anchor="middle" font-family="Inter,sans-serif" font-size="7.6" font-weight="800" fill="{LAV}">POSTURA LA BIROU</text>')
