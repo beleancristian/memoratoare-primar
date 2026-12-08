@@ -1206,6 +1206,8 @@ TOC_MINTE = [
 from clasa1_val4 import add_val4, add_pass2
 add_val4(MATE_PAGES, RO_PAGES, MINTE_PAGES)
 add_pass2(MATE_PAGES + RO_PAGES + MINTE_PAGES)
+from clasa1_val4 import add_pass3
+add_pass3(MATE_PAGES + RO_PAGES + MINTE_PAGES)
 
 if __name__ == "__main__":
     build_grade(

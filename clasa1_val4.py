@@ -411,3 +411,74 @@ def add_pass2(allp: list) -> None:
     p["body_html"] = (_card("Cele 4 figuri plane", shapes_four_html(), pad="1.8mm 2.2mm").replace("margin-top:2.4mm; ", "")
                       + _card("În interior, pe contur sau în exterior", in_on_out_svg()))
     pg("Cuvinte-cheie în probleme")["body_html"] += _card("Ce intră în coș se adună, ce iese se scade", keywords_basket_svg())
+
+
+# ======================================================== bilet, felicitare, invitație (Cristian, 8 dec: „sunt la fel, au aceleași componente”)
+def _badge(x, y, n, col):
+    return (f'<circle cx="{x}" cy="{y}" r="5.4" fill="{col}"/>'
+            f'<text x="{x}" y="{y+2.6}" text-anchor="middle" {FI} font-size="7" font-weight="800" fill="#FFFFFF">{n}</text>')
+
+
+def note_and_card_svg() -> str:
+    """Biletul (mesaj scurt acasă) lângă felicitare (o urare) - aceleași 4 părți, conținut diferit."""
+    p = []
+    # biletul: foaie mica lipita cu banda
+    p.append(f'<rect x="16" y="10" width="138" height="78" rx="3" fill="#FFFDF2" stroke="{HONEY_D}" stroke-width="1.2"/>')
+    p.append(f'<rect x="70" y="4" width="30" height="10" rx="2" fill="{HONEY}" opacity="0.55"/>')
+    p.append(f'<text x="146" y="24" text-anchor="end" {FI} font-size="7" font-weight="700" fill="{MUTED}">luni, 14 mai</text>')
+    p.append(f'<text x="26" y="38" {FS} font-size="9" font-weight="700" fill="{ROSE}">Mamă,</text>')
+    p.append(f'<text x="26" y="52" {FI} font-size="7.6" fill="{INK}">Am plecat în parc cu Ana.</text>')
+    p.append(f'<text x="26" y="63" {FI} font-size="7.6" fill="{INK}">Vin acasă la ora 6.</text>')
+    p.append(f'<text x="146" y="80" text-anchor="end" {FS} font-size="8.6" font-weight="700" fill="{CYAN_DARK}">Vlad</text>')
+    p.append(f'<text x="85" y="100" text-anchor="middle" {FI} font-size="8" font-weight="800" fill="{HONEY_D}">BILETUL: anunță ceva</text>')
+    # felicitarea: carte cu flori
+    p.append(f'<rect x="184" y="10" width="138" height="78" rx="6" fill="{ROSE_PALE}" stroke="{ROSE}" stroke-width="1.3"/>')
+    for x, y in ((194, 20), (194, 78)):
+        p.append(f'<circle cx="{x}" cy="{y}" r="3.2" fill="{ROSE}" opacity="0.55"/>')
+    p.append(f'<text x="314" y="24" text-anchor="end" {FI} font-size="7" font-weight="700" fill="{MUTED}">3 iunie</text>')
+    p.append(f'<text x="194" y="38" {FS} font-size="9" font-weight="700" fill="{ROSE}">Dragă bunico,</text>')
+    p.append(f'<text x="253" y="56" text-anchor="middle" {FS} font-size="12" font-weight="700" fill="{ROSE_D}">La mulți ani!</text>')
+    p.append(f'<text x="253" y="67" text-anchor="middle" {FI} font-size="7" fill="{INK}">Te iubesc mult!</text>')
+    p.append(f'<text x="314" y="80" text-anchor="end" {FS} font-size="8.6" font-weight="700" fill="{CYAN_DARK}">Nepoata ta, Mara</text>')
+    p.append(f'<text x="253" y="100" text-anchor="middle" {FI} font-size="8" font-weight="800" fill="{ROSE_D}">FELICITAREA: transmite o urare</text>')
+    # cele 4 parti, numerotate pe ambele
+    for x0 in (16, 184):   # bulinele stau în afara cartonașului, nu peste text
+        p.append(_badge(x0 + 146, 22, 1, LAV))
+        p.append(_badge(x0 - 8, 36, 2, LAV))
+        p.append(_badge(x0 - 8, 56, 3, LAV))
+        p.append(_badge(x0 + 146, 78, 4, LAV))
+    p.append(f'<text x="342" y="30" {FI} font-size="7.6" font-weight="800" fill="{INK}">1. data</text>')
+    p.append(f'<text x="342" y="46" {FI} font-size="7.6" font-weight="800" fill="{INK}">2. cui îi scrii</text>')
+    p.append(f'<text x="342" y="62" {FI} font-size="7.6" font-weight="800" fill="{INK}">3. mesajul</text>')
+    p.append(f'<text x="342" y="78" {FI} font-size="7.6" font-weight="800" fill="{INK}">4. semnătura</text>')
+    return _svg("0 0 412 106", "31mm", "".join(p))
+
+
+def invitation_svg() -> str:
+    """Invitația: Cine invită, Ce, Când, Unde - fiecare marcat cu culoarea lui."""
+    p = [f'<rect x="10" y="4" width="200" height="96" rx="8" fill="#FFFFFF" stroke="{LAV}" stroke-width="1.6"/>']
+    for x, c in ((24, ROSE), (40, CYAN), (196, HONEY), (180, MINT)):
+        p.append(f'<ellipse cx="{x}" cy="18" rx="6" ry="7.5" fill="{c}" opacity="0.8"/>')
+        p.append(f'<path d="M {x} 25.5 Q {x-2} 31 {x+1} 35" fill="none" stroke="{MUTED}" stroke-width="0.7"/>')
+    p.append(f'<text x="110" y="24" text-anchor="middle" {FS} font-size="12" font-weight="700" fill="{LAV}">Te invit!</text>')
+    rows = [(42, "CE?", "ziua mea de naștere", ROSE, ROSE_PALE), (58, "CÂND?", "sâmbătă, 20 mai, ora 15", CYAN_DARK, CYAN_PALE),
+            (74, "UNDE?", "la mine acasă, str. Florilor nr. 3", HONEY_D, HONEY_PALE)]
+    for y, q, t, c, f in rows:
+        p.append(f'<rect x="20" y="{y-9}" width="180" height="13" rx="4" fill="{f}"/>')
+        p.append(f'<text x="26" y="{y}" {FI} font-size="7.2" font-weight="800" fill="{c}">{q}</text>')
+        p.append(f'<text x="64" y="{y}" {FI} font-size="7.6" font-weight="600" fill="{INK}">{t}</text>')
+    p.append(f'<rect x="120" y="81" width="80" height="13" rx="4" fill="{MINT_PALE}"/>')
+    p.append(f'<text x="196" y="91" text-anchor="end" {FS} font-size="9" font-weight="700" fill="{MINT}">Mara</text>')
+    p.append(f'<text x="126" y="91" {FI} font-size="7.2" font-weight="800" fill="{MINT}">CINE?</text>')
+    expl = [(40, "CE? evenimentul", ROSE_D), (56, "CÂND? ziua, data și ora", CYAN_DARK), (72, "UNDE? locul exact", HONEY_D), (90, "CINE? cel care invită", MINT)]
+    for y, t, c in expl:
+        p.append(f'<text x="226" y="{y}" {FI} font-size="8.2" font-weight="800" fill="{c}">{t}</text>')
+    p.append(f'<text x="226" y="20" {FI} font-size="7.4" font-weight="700" fill="{MUTED}">4 întrebări, 4 răspunsuri:</text>')
+    return _svg("0 0 360 104", "31mm", "".join(p))
+
+
+def add_pass3(allp: list) -> None:
+    p = _by_title(allp, "Biletul și felicitarea scurtă")
+    p["body_html"] = _card("Biletul și felicitarea: aceleași 4 părți, mesaj diferit", note_and_card_svg(), pad="1.8mm 2mm").replace("margin-top:2.4mm; ", "")
+    p = _by_title(allp, "Invitația (cum inviți pe cineva la un eveniment)")
+    p["body_html"] = _card("Invitația răspunde la 4 întrebări", invitation_svg(), pad="1.8mm 2mm").replace("margin-top:2.4mm; ", "")

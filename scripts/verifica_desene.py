@@ -8,6 +8,8 @@ Semnalează, pe fiecare pagină de conținut:
                   din titlul mai scurt apar și în celălalt). Exemplul care a dus la regulă: Clasa I p. 27,
                   „Interior / exterior” și „În interior, pe contur sau în exterior”.
   2. FĂRĂ DESEN - pagina nu are niciun <svg> și nicio iconiță în zona de lucru.
+  3. ACELAȘI DESEN - un desen mare identic pe două pagini diferite (Clasa I p. 51-52: biletul și
+                  invitația aveau același model; fiecare noțiune își are exemplul ei).
 Nu dă verdictul final: paginile semnalate se deschid și se privesc.
 Lecția: Cowork OS/Neo/invatat/desene-in-materiale-notiunea-nu-pagina.md
 """
@@ -56,6 +58,18 @@ def check(path: str, toate: bool = False) -> int:
                     n += 1
         if "<svg" not in work and int(num) not in ok_fara:
             print(f"  p. {num}: FĂRĂ DESEN (de privit)")
+            n += 1
+    seen = {}
+    for pg in pages:
+        num = int(re.search(r'data-page="(\d+)"', pg).group(1))
+        work = pg.split('class="col-right"', 1)[-1]
+        for svg in re.findall(r"<svg.*?</svg>", work, flags=re.S):
+            if len(svg) > 1500:
+                seen.setdefault(svg, set()).add(num)
+    ok_acelasi = set(ok.get("acelasi_ok", []))
+    for svg, nums in seen.items():
+        if len(nums) > 1 and not set(nums) <= ok_acelasi:
+            print(f"  p. {', '.join(map(str, sorted(nums)))}: ACELAȘI DESEN pe pagini diferite (de privit)")
             n += 1
     print(f"  semnalări noi: {n} (pagini deja privite și lăsate așa: {len(ok_dublu | ok_fara)}, lista: {VAZUTE.name})")
     return n
