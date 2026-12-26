@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-BASE = Path(r"./local")
+BASE = Path(__file__).resolve().parent.parent
 
 
 def ensure_import(path: Path, import_line: str):

@@ -14,8 +14,8 @@ from template_book import (
     wrap_html,
 )
 
-DEV_DIR = Path(r"./local")
-DRIVE_DIR = Path(r"./local OS\Cursuri & Protocoale\Memoratoare SmartyClub")
+DEV_DIR = Path(__file__).resolve().parent
+DRIVE_DIR = Path(__file__).resolve().parent / "output"
 CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 
 
@@ -95,6 +95,7 @@ def make_contact_sheets(pdf_path: Path, out_dir: Path, per_sheet: int = 12):
 
 def copy_to_drive(pdf_out: Path, target_pdf: Path) -> str:
     """Un singur PDF pe caiet în Drive, fără -v2 (regula lui Cristian). Dacă e deschis, spune clar și nu face copie."""
+    target_pdf.parent.mkdir(exist_ok=True)
     try:
         shutil.copy2(pdf_out, target_pdf)
         return f"Copied -> {target_pdf}"

@@ -18,14 +18,12 @@ from clasa2_val4 import add_val4, add_pass2
 add_val4(mate_1.PAGES + mate_2.PAGES + mate_3.PAGES + romana.PAGES + minte_rapida.PAGES)
 add_pass2(mate_1.PAGES + mate_2.PAGES + mate_3.PAGES + romana.PAGES + minte_rapida.PAGES)
 
-DEV_DIR = Path(r"./local")
+DEV_DIR = Path(__file__).resolve().parent
 HTML_OUT = DEV_DIR / "clasa2_ro_full.html"
 PDF_OUT = DEV_DIR / "Memorator-Clasa-2-RO-SmartyClub.pdf"
 TEXT_OUT = DEV_DIR / "clasa2_ro_text.txt"
 SHEETS_DIR = DEV_DIR / "sheets_clasa2_ro"
-DRIVE_OUT = Path(
-    r"./local OS\Cursuri & Protocoale\Memoratoare SmartyClub\Memorator-Clasa-2-RO-SmartyClub.pdf"
-)
+DRIVE_OUT = Path(__file__).resolve().parent / "output" / "Memorator-Clasa-2-RO-SmartyClub.pdf"
 CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 
 TOC_MATE = [

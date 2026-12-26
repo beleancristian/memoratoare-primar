@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-P = Path(r"./local")
+P = Path(__file__).resolve().parent.parent
 txt = P.read_text(encoding="utf-8")
 
 # 1) Ensure imports from visuals_svg and kids_art_svg

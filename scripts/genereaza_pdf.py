@@ -3,13 +3,11 @@ import subprocess
 from pathlib import Path
 import fitz
 
-DEV_DIR = Path(r"./local")
+DEV_DIR = Path(__file__).resolve().parent.parent
 HTML_PATH = DEV_DIR / "proba_clasa2.html"
 PDF_OUT = DEV_DIR / "Proba-8-pagini-Clasa-2-RO-SmartyClub.pdf"
 PREVIEW_DIR = DEV_DIR / "preview"
-DRIVE_OUT = Path(
-    r"./local OS\Cursuri & Protocoale\Memoratoare SmartyClub\Proba-8-pagini-Clasa-2-RO-SmartyClub.pdf"
-)
+DRIVE_OUT = Path(__file__).resolve().parent.parent / "output" / "Proba-8-pagini-Clasa-2-RO-SmartyClub.pdf"
 CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 
 
